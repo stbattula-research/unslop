@@ -958,6 +958,40 @@
         "product manual",
         "api reference layout"
       ]
+    },
+    {
+      "description": "Order tracking page as a freight waybill: the parcel's journey is a manifest of carrier scans with the last confirmed scan marked HERE, the delivery date printed as the carrier's estimate, and the quiet stretch between scans named honestly \u2014 no fake live pin, no invented location, future legs printed as not yet scanned.",
+      "intents": [
+        "order tracking",
+        "track my order",
+        "track order",
+        "delivery status",
+        "shipment tracking",
+        "package tracking",
+        "where is my order",
+        "order status page",
+        "track shipment",
+        "track package",
+        "delivery tracking",
+        "package status",
+        "order delivery status",
+        "track my package"
+      ],
+      "name": "order-tracking",
+      "notFor": [
+        "checkout",
+        "invoice",
+        "returns page",
+        "contact form",
+        "shipping label"
+      ],
+      "title": "The Waybill",
+      "url": "https://raw.githubusercontent.com/stbattula-research/unslop/main/r/order-tracking.json",
+      "useCases": [
+        "ecommerce order tracking",
+        "shipment status page",
+        "delivery tracking page"
+      ]
     }
   ],
   "name": "unslop"

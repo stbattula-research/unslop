@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unslop — The Waybill</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="order-tracking.css">
+</head>
+<body>
+  <p class="demo-note"><a href="../index.html">← Unslop catalog</a> · order-tracking</p>
+
+  <!-- The component -->
+  <section class="waybill" role="region" aria-label="Order tracking">
+    <div class="waybill__inner">
+      <div class="waybill__head">
+        <p class="waybill__kicker">Tracking · one waybill, every scan named</p>
+        <h2 class="waybill__heading">Where your order is, and when it should arrive.</h2>
+        <p class="waybill__standfirst">A scan is a fact. Everything between two scans is a guess, and a waybill does not print guesses. Below is every scan the carrier has reported, in order — and where the trail goes quiet, it says so.</p>
+        <p class="waybill__carrier"><span>Prairie Freight Lines</span> <span>·</span> <span>Waybill Nº PFL-8841204471</span> <span>·</span> <span>Order #1042</span></p>
+      </div>
+
+      <div class="waybill__paper">
+        <p class="waybill__stamp" aria-label="Status: IN TRANSIT">IN TRANSIT</p>
+
+        <p class="waybill__label">Estimated delivery</p>
+        <p class="waybill__eta">Friday, December 4</p>
+        <p class="waybill__eta-note">The carrier&rsquo;s estimate, not a promise. It moves when the scans move.</p>
+
+        <div class="waybill__manifest">
+          <p class="waybill__label">The manifest</p>
+          <ol class="waybill__legs">
+            <li class="waybill__leg">
+              <p class="waybill__leg-top"><span class="waybill__leg-when">Nov 24, 2026 · 9:12 AM</span><span class="waybill__leg-place">Dallas, TX</span></p>
+              <p class="waybill__leg-event">Order received at the warehouse</p>
+            </li>
+            <li class="waybill__leg">
+              <p class="waybill__leg-top"><span class="waybill__leg-when">Nov 24, 2026 · 4:40 PM</span><span class="waybill__leg-place">Dallas, TX</span></p>
+              <p class="waybill__leg-event">Packed and labeled</p>
+            </li>
+            <li class="waybill__leg">
+              <p class="waybill__leg-top"><span class="waybill__leg-when">Nov 25, 2026 · 7:05 AM</span><span class="waybill__leg-place">Dallas, TX</span></p>
+              <p class="waybill__leg-event">Departed the depot</p>
+            </li>
+            <li class="waybill__leg waybill__leg--here">
+              <p class="waybill__leg-top"><span class="waybill__leg-when">Nov 26, 2026 · 2:18 PM</span><span class="waybill__leg-place">Fort Worth, TX</span><span class="waybill__leg-here">← Here</span></p>
+              <p class="waybill__leg-event">Arrived at the sorting hub</p>
+              <p class="waybill__leg-note">Held for the morning sort — the next scan comes at dispatch.</p>
+            </li>
+            <li class="waybill__leg waybill__leg--pending">
+              <p class="waybill__leg-top"><span class="waybill__leg-when">Not yet scanned</span><span class="waybill__leg-place">On the road</span></p>
+              <p class="waybill__leg-event">Out for delivery</p>
+            </li>
+            <li class="waybill__leg waybill__leg--pending">
+              <p class="waybill__leg-top"><span class="waybill__leg-when">Not yet scanned</span><span class="waybill__leg-place">Aubrey, TX</span></p>
+              <p class="waybill__leg-event">Delivered</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="waybill__between">
+          <p>Last scan Nov 26, 2026, 2:18 PM — Fort Worth, TX. Nothing since. The parcel is between Fort Worth, TX and Aubrey, TX, and we will not guess where.</p>
+        </div>
+
+        <div class="waybill__shipment">
+          <p class="waybill__label">In this shipment · going to Aubrey, TX</p>
+          <ul class="waybill__items">
+            <li><span>Canvas tote — Natural</span><span class="waybill__qty">× 1</span></li>
+            <li><span>Field notebook — Ruled</span><span class="waybill__qty">× 2</span></li>
+          </ul>
+          <p class="waybill__support">Something wrong with this delivery? <a href="/support">Talk to us about order #1042</a> — the order number travels with the message, so nobody has to ask for it twice.</p>
+        </div>
+      </div>
+
+      <p class="waybill__footnote">Sample waybill — order, carrier, dates, and places are placeholders. Wire them to the carrier&rsquo;s scans; never invent a scan the carrier did not report.</p>
+    </div>
+  </section>
+</body>
+</html>
