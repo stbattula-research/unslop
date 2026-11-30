@@ -992,6 +992,41 @@
         "shipment status page",
         "delivery tracking page"
       ]
+    },
+    {
+      "description": "Photo gallery as a film contact sheet: every frame numbered, dated, and captioned in plain text below the image with its exposure written under it, the whole frame shown uncropped, and a real keyboard-accessible lightbox dialog \u2014 no auto-playing slideshow, no view counts, no words printed on the photograph.",
+      "intents": [
+        "photo gallery",
+        "image gallery",
+        "picture gallery",
+        "gallery page",
+        "photos page",
+        "photo grid",
+        "image grid gallery",
+        "lightbox gallery",
+        "photo lightbox",
+        "portfolio photos",
+        "show my photos",
+        "photo album",
+        "photos for my site",
+        "display my photos"
+      ],
+      "name": "gallery",
+      "notFor": [
+        "logo cloud",
+        "team photos",
+        "hero image",
+        "background image",
+        "single image"
+      ],
+      "title": "The Contact Sheet",
+      "url": "https://raw.githubusercontent.com/stbattula-research/unslop/main/r/gallery.json",
+      "useCases": [
+        "portfolio photo gallery",
+        "photography portfolio",
+        "product photo gallery",
+        "event photo gallery"
+      ]
     }
   ],
   "name": "unslop"

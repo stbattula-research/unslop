@@ -268,6 +268,12 @@ def test_tracking_query_ranks_the_waybill_first():
     assert matches[0][1] >= unslop.CONFIDENCE_FLOOR
 
 
+def test_gallery_query_ranks_contact_sheet_first():
+    matches = unslop.find_matches("photo gallery for my portfolio with captions and a lightbox", top=3)
+    assert matches[0][0]["name"] == "gallery"
+    assert matches[0][1] >= unslop.CONFIDENCE_FLOOR
+
+
 def test_waitlist_query_ranks_ticketwindow_first():
     matches = unslop.find_matches("waitlist signup early access join the waitlist for my launch", top=3)
     assert matches[0][0]["name"] == "waitlist"
