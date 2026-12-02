@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unslop — The Appointment Book</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="booking.css">
+</head>
+<body>
+  <p class="demo-note"><a href="../index.html">← Unslop catalog</a> · booking</p>
+
+  <!-- The component -->
+  <section class="appointment-book" aria-label="Book an appointment">
+    <div class="appointment-book__inner">
+      <div class="appointment-book__head">
+        <p class="appointment-book__kicker">Booking · the diary, open on the next free page</p>
+        <h2 class="appointment-book__heading">Pick a time that exists. Write your name under it.</h2>
+        <p class="appointment-book__standfirst">The book is open on the first day with a free slot, and the first open slot is already pencilled in. Taken times stay printed — struck through, not hidden — because a diary that hides its full pages is lying about the day. Three details at the end, no account, and the entry is yours the moment you write it in.</p>
+        <p class="appointment-book__business"><span class="business__name">Juniper Studio</span><span class="business__dot">·</span><span>All times Central</span></p>
+      </div>
+
+      <div class="appointment-book__paper">
+        <form id="booking-form">
+          <p class="book__label">1 · What are you booking</p>
+          <ul class="services" id="services"></ul>
+
+          <p class="book__label">2 · Which day</p>
+          <div class="days" id="days" role="group" aria-label="Choose a day"></div>
+
+          <p class="book__label">3 · What time · All times Central</p>
+          <div id="slots"></div>
+          <p class="slots__empty" id="slots-empty" hidden>This day is full. Pick another day — the book does not invent slots.</p>
+
+          <p class="book__label">4 · Your name in the book</p>
+          <div class="details">
+            <label class="details__field">
+              <span class="details__label">Name</span>
+              <input id="book-name" type="text" required autocomplete="name" placeholder="Ada Lovelace">
+            </label>
+            <label class="details__field">
+              <span class="details__label">Email, for the confirmation</span>
+              <input id="book-email" type="email" required autocomplete="email" placeholder="you@example.com">
+            </label>
+            <label class="details__field">
+              <span class="details__label">Phone, for the reminder</span>
+              <input id="book-phone" type="tel" required autocomplete="tel" placeholder="(555) 010-2030">
+            </label>
+          </div>
+          <p class="details__note">Three fields, that is all. We use them to confirm your appointment and remind you the day before — nothing else, and no account is created.</p>
+
+          <button type="submit" class="book__submit" id="book-submit">Write it in the book →</button>
+          <p class="book__policy">Free to move or cancel up to 24 hours before. After that, call the shop — the book will not charge you for a day you could not make.</p>
+        </form>
+
+        <div class="booked" id="booked" hidden role="status">
+          <p class="booked__stamp">Booked</p>
+          <p class="book__label">Written in the book</p>
+          <p class="booked__when" id="booked-when"></p>
+          <p class="booked__what" id="booked-what"></p>
+          <p class="booked__text" id="booked-text"></p>
+          <p class="booked__policy">Free to move or cancel up to 24 hours before. After that, call the shop — the book will not charge you for a day you could not make.</p>
+          <p class="booked__links">Something changed? <a href="/reschedule">Move it</a> or <a href="/cancel">cancel it</a> — no phone call, no account, no waiting for office hours.</p>
+          <button type="button" class="booked__again" id="book-again">Book another time →</button>
+        </div>
+      </div>
+
+      <p class="appointment-book__footnote">Sample book — services, days, and slots are placeholders. Wire them to the real calendar; never show a slot you cannot honour.</p>
+    </div>
+  </section>
+
+  <script>
+    // Demo only: the book is written in place. Nothing is sent anywhere.
+    (function () {
+      var SERVICES = [
+        { id: "cut-and-finish", name: "Cut & finish", detail: "Wash, cut, and a finish that holds.", minutes: 45, price: "$48", mostBooked: true },
+        { id: "colour", name: "Colour", detail: "Full colour, gloss, and a cut to match.", minutes: 90, price: "$95" },
+        { id: "consultation", name: "Consultation", detail: "Talk it through first. No scissors, no charge.", minutes: 30, price: "Free" }
+      ];
+      var DAYS = [
+        { label: "Wed, Dec 2", date: "2026-12-02", slots: [
+          { time: "9:00 AM", part: "morning", open: false }, { time: "9:45 AM", part: "morning", open: true },
+          { time: "10:30 AM", part: "morning", open: false }, { time: "11:15 AM", part: "morning", open: true },
+          { time: "1:00 PM", part: "afternoon", open: true }, { time: "1:45 PM", part: "afternoon", open: false },
+          { time: "2:30 PM", part: "afternoon", open: true }, { time: "4:00 PM", part: "afternoon", open: true },
+          { time: "5:30 PM", part: "evening", open: false }, { time: "6:15 PM", part: "evening", open: true }
+        ]},
+        { label: "Thu, Dec 3", date: "2026-12-03", slots: [
+          { time: "9:00 AM", part: "morning", open: true }, { time: "9:45 AM", part: "morning", open: true },
+          { time: "10:30 AM", part: "morning", open: true }, { time: "1:00 PM", part: "afternoon", open: true },
+          { time: "2:30 PM", part: "afternoon", open: false }, { time: "3:15 PM", part: "afternoon", open: true },
+          { time: "5:30 PM", part: "evening", open: true }, { time: "6:15 PM", part: "evening", open: false }
+        ]},
+        { label: "Fri, Dec 4", date: "2026-12-04", slots: [
+          { time: "9:00 AM", part: "morning", open: false }, { time: "10:30 AM", part: "morning", open: true },
+          { time: "1:00 PM", part: "afternoon", open: true }, { time: "1:45 PM", part: "afternoon", open: true },
+          { time: "3:15 PM", part: "afternoon", open: true }, { time: "5:30 PM", part: "evening", open: true }
+        ]},
+        { label: "Sat, Dec 5", date: "2026-12-05", slots: [
+          { time: "9:00 AM", part: "morning", open: true }, { time: "9:45 AM", part: "morning", open: true },
+          { time: "10:30 AM", part: "morning", open: true }, { time: "11:15 AM", part: "morning", open: true },
+          { time: "1:00 PM", part: "afternoon", open: false }, { time: "2:30 PM", part: "afternoon", open: true }
+        ]}
+      ];
+      var PART_LABELS = { morning: "Morning", afternoon: "Afternoon", evening: "Evening" };
+      var PART_ORDER = ["morning", "afternoon", "evening"];
+
+      function firstOpenDay() {
+        for (var i = 0; i < DAYS.length; i++) {
+          if (DAYS[i].slots.some(function (s) { return s.open; })) return i;
+        }
+        return 0;
+      }
+      function firstOpenSlot(day) {
+        for (var i = 0; i < day.slots.length; i++) {
+          if (day.slots[i].open) return day.slots[i].time;
+        }
+        return null;
+      }
+      function openCount(day) {
+        return day.slots.filter(function (s) { return s.open; }).length;
+      }
+
+      var serviceId = (SERVICES.find(function (s) { return s.mostBooked; }) || SERVICES[0]).id;
+      var dayIndex = firstOpenDay();
+      var slotTime = firstOpenSlot(DAYS[dayIndex]);
+
+      var servicesEl = document.getElementById("services");
+      var daysEl = document.getElementById("days");
+      var slotsEl = document.getElementById("slots");
+      var slotsEmptyEl = document.getElementById("slots-empty");
+      var form = document.getElementById("booking-form");
+      var bookedEl = document.getElementById("booked");
+      var submitBtn = document.getElementById("book-submit");
+
+      function service() {
+        return SERVICES.find(function (s) { return s.id === serviceId; }) || SERVICES[0];
+      }
+      function day() { return DAYS[dayIndex]; }
+
+      function renderServices() {
+        servicesEl.innerHTML = "";
+        SERVICES.forEach(function (s) {
+          var li = document.createElement("li");
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "service" + (s.id === serviceId ? " service--chosen" : "");
+          btn.setAttribute("aria-pressed", String(s.id === serviceId));
+          var badge = s.mostBooked ? '<span class="service__badge">Most booked</span>' : "";
+          btn.innerHTML =
+            '<span class="service__main"><span class="service__name">' + s.name + " " + badge + "</span>" +
+            '<span class="service__detail">' + s.detail + "</span></span>" +
+            '<span class="service__meta">' + s.minutes + " min · " + s.price + "</span>" +
+            '<span class="service__state">' + (s.id === serviceId ? "✓ Chosen" : "Choose →") + "</span>";
+          btn.addEventListener("click", function () { serviceId = s.id; renderServices(); renderSubmit(); });
+          li.appendChild(btn);
+          servicesEl.appendChild(li);
+        });
+      }
+
+      function renderDays() {
+        daysEl.innerHTML = "";
+        DAYS.forEach(function (d, i) {
+          var open = openCount(d);
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "day" + (i === dayIndex ? " day--chosen" : "") + (open === 0 ? " day--full" : "");
+          btn.setAttribute("aria-pressed", String(i === dayIndex));
+          btn.disabled = open === 0;
+          btn.innerHTML =
+            '<span class="day__label">' + d.label + "</span>" +
+            '<span class="day__count">' + (open === 0 ? "Full — no slots" : open + (open === 1 ? " slot" : " slots") + " open") + "</span>";
+          btn.addEventListener("click", function () {
+            dayIndex = i;
+            slotTime = firstOpenSlot(DAYS[i]);
+            renderDays();
+            renderSlots();
+            renderSubmit();
+          });
+          daysEl.appendChild(btn);
+        });
+      }
+
+      function renderSlots() {
+        var d = day();
+        slotsEl.innerHTML = "";
+        slotsEmptyEl.hidden = openCount(d) !== 0;
+        var first = firstOpenSlot(d);
+        PART_ORDER.forEach(function (part) {
+          var partSlots = d.slots.filter(function (s) { return s.part === part; });
+          if (!partSlots.length) return;
+          var group = document.createElement("div");
+          group.className = "slot-group";
+          var label = document.createElement("p");
+          label.className = "slot-group__label";
+          label.textContent = PART_LABELS[part];
+          group.appendChild(label);
+          var row = document.createElement("div");
+          row.className = "slot-group__row";
+          partSlots.forEach(function (slot) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "slot" + (slot.time === slotTime ? " slot--chosen" : "") + (!slot.open ? " slot--taken" : "");
+            btn.setAttribute("aria-pressed", String(slot.time === slotTime));
+            btn.disabled = !slot.open;
+            btn.textContent = slot.time + (!slot.open ? " · Taken" : (slot.open && first === slot.time ? " · First open" : ""));
+            btn.addEventListener("click", function () { slotTime = slot.time; renderSlots(); renderSubmit(); });
+            row.appendChild(btn);
+          });
+          group.appendChild(row);
+          slotsEl.appendChild(group);
+        });
+      }
+
+      function renderSubmit() {
+        var s = service();
+        var d = day();
+        submitBtn.disabled = !(s && d && slotTime);
+        submitBtn.textContent = "Write it in the book → " + (s && d && slotTime
+          ? s.name + " · " + d.label + " · " + slotTime
+          : "pick a time first");
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = document.getElementById("book-name").value.trim();
+        var email = document.getElementById("book-email").value.trim();
+        var phone = document.getElementById("book-phone").value.trim();
+        if (!service() || !day() || !slotTime || !name || !email || !phone) return;
+        document.getElementById("booked-when").textContent = day().label + " · " + slotTime;
+        document.getElementById("booked-what").textContent =
+          service().name + " — " + service().minutes + " minutes, " + service().price;
+        document.getElementById("booked-text").textContent =
+          "For " + name + ", at Juniper Studio. A confirmation is on its way to " + email +
+          " with the date, the time, and a link to add it to your calendar.";
+        form.hidden = true;
+        bookedEl.hidden = false;
+      });
+
+      document.getElementById("book-again").addEventListener("click", function () {
+        bookedEl.hidden = true;
+        form.hidden = false;
+      });
+
+      renderServices();
+      renderDays();
+      renderSlots();
+      renderSubmit();
+    })();
+  </script>
+</body>
+</html>

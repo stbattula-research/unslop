@@ -274,6 +274,12 @@ def test_gallery_query_ranks_contact_sheet_first():
     assert matches[0][1] >= unslop.CONFIDENCE_FLOOR
 
 
+def test_booking_query_ranks_appointment_book_first():
+    matches = unslop.find_matches("book an appointment for a haircut with available time slots", top=3)
+    assert matches[0][0]["name"] == "booking"
+    assert matches[0][1] >= unslop.CONFIDENCE_FLOOR
+
+
 def test_waitlist_query_ranks_ticketwindow_first():
     matches = unslop.find_matches("waitlist signup early access join the waitlist for my launch", top=3)
     assert matches[0][0]["name"] == "waitlist"

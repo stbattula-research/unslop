@@ -1027,6 +1027,41 @@
         "product photo gallery",
         "event photo gallery"
       ]
+    },
+    {
+      "description": "Appointment booking page as a desk diary: the book opens on the first day with a free slot, the first open slot is already pencilled in, taken times stay printed struck through instead of hidden, details come last in three fields with no account to create, and the confirmation is the entry itself written into the book with a BOOKED stamp, the time zone printed, and reschedule and cancel lines underneath.",
+      "intents": [
+        "appointment booking",
+        "book an appointment",
+        "schedule an appointment",
+        "booking page",
+        "appointment scheduler",
+        "book a time slot",
+        "booking form",
+        "appointment calendar",
+        "book a consultation",
+        "pick a time slot",
+        "online booking",
+        "book a visit",
+        "appointment form",
+        "reserve a time"
+      ],
+      "name": "booking",
+      "notFor": [
+        "checkout",
+        "event ticket",
+        "hotel room booking",
+        "flight booking",
+        "restaurant table booking"
+      ],
+      "title": "The Appointment Book",
+      "url": "https://raw.githubusercontent.com/stbattula-research/unslop/main/r/booking.json",
+      "useCases": [
+        "salon booking",
+        "clinic appointment booking",
+        "consultation booking",
+        "service appointment"
+      ]
     }
   ],
   "name": "unslop"
