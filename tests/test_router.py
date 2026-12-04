@@ -280,6 +280,12 @@ def test_booking_query_ranks_appointment_book_first():
     assert matches[0][1] >= unslop.CONFIDENCE_FLOOR
 
 
+def test_search_results_query_ranks_card_catalog_first():
+    matches = unslop.find_matches("search results page for my site showing matching pages with filters", top=3)
+    assert matches[0][0]["name"] == "search-results"
+    assert matches[0][1] >= unslop.CONFIDENCE_FLOOR
+
+
 def test_waitlist_query_ranks_ticketwindow_first():
     matches = unslop.find_matches("waitlist signup early access join the waitlist for my launch", top=3)
     assert matches[0][0]["name"] == "waitlist"

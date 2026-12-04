@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-amber.svg)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![Components](https://img.shields.io/badge/components-34%20%C3%97%202-blue.svg)](#component-catalog)
+[![Components](https://img.shields.io/badge/components-35%20%C3%97%202-blue.svg)](#component-catalog)
 
 AI tools build websites fast. They also build websites that all look the same: the purple gradient, the centered pill-badge hero, the glassmorphism cards, the "revolutionize your workflow" copy. You can spot one in two seconds.
 
@@ -52,7 +52,7 @@ Other useful forms:
 
 ```bash
 ./unslop find "hero for my landing page" --top 2   # show only the top 2 matches
-./unslop list                                      # list all 34 components
+./unslop list                                      # list all 35 components
 ./unslop skill "critique my design"                # search the skill index
 ./unslop skill --list                              # list router, design-intel, prompt-shaper
 ```
@@ -93,7 +93,7 @@ Unslop is one kit for AI-built websites that don't look AI-built — components,
 
 | Piece | What it does | Start here |
 |---|---|---|
-| **Components** | 34 human-grade components × 2 stacks (React+Tailwind, HTML/CSS) | [catalog](#component-catalog) |
+| **Components** | 35 human-grade components × 2 stacks (React+Tailwind, HTML/CSS) | [catalog](#component-catalog) |
 | **Router** | `./unslop find "<need>"` scores intent → component, installs it; also routes to skills; suggests prompt-shaper when a query is too vague | [`skills/unslop-router/SKILL.md`](skills/unslop-router/SKILL.md) |
 | **MCP server** | `search_components` / `get_component` / `install_component` / `audit_site` / `shape_prompt` as native tool calls (stdio) — components + pre-launch audit + prompt shaping, same scoring as the router | [`servers/unslop-mcp/`](servers/unslop-mcp/) |
 | **Design Intel** | Senior-designer judgment as rules: type scale, spacing rhythm, ink/paper/accent discipline, genre-picked layouts, copy voice + a 15-question self-critique review | [`skills/design-intel/SKILL.md`](skills/design-intel/SKILL.md) |
@@ -142,6 +142,7 @@ Agent entry point: [`SKILL.md`](SKILL.md) — discovery, install, restyle rules,
 | 32 | The Waybill | Order tracking page as a freight waybill: the parcel's journey is a manifest of carrier scans with the last confirmed scan marked HERE, the delivery date printed as the carrier's estimate, and the quiet stretch between scans named honestly — no fake live pin, no invented location, future legs printed as not yet scanned | [`r/order-tracking.json`](r/order-tracking.json) | [`components/html/order-tracking/`](components/html/order-tracking/) |
 | 33 | The Contact Sheet | Photo gallery as a film contact sheet: every frame numbered, dated, and captioned in plain text below the image with its exposure written under it, the whole frame shown uncropped, and a real keyboard-accessible lightbox dialog — no auto-playing slideshow, no view counts, no words printed on the photograph | [`r/gallery.json`](r/gallery.json) | [`components/html/gallery/`](components/html/gallery/) |
 | 34 | The Appointment Book | Appointment booking as a desk diary: the book opens on the first day with a free slot, the first open slot already pencilled in, taken times printed struck through instead of hidden, details last in three fields with no account, and the confirmation is the entry itself written into the book with a BOOKED stamp | [`r/booking.json`](r/booking.json) | [`components/html/booking/`](components/html/booking/) |
+| 35 | The Card Catalog | Search results as a library card catalog: every result is a card with a call number, the drawer it was filed under, and the subject headings it answers to; the count line prints the real number of cards pulled for the actual query, drawer tabs filter by section, and a query with no matches says so plainly and prints the query back | [`r/search-results.json`](r/search-results.json) | [`components/html/search-results/`](components/html/search-results/) |
 
 Preview every HTML component with no build step: open [`components/html/index.html`](components/html/index.html) in a browser.
 

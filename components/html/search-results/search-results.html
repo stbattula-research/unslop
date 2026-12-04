@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unslop — The Card Catalog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="search-results.css">
+</head>
+<body>
+  <p class="demo-note"><a href="../index.html">← Unslop catalog</a> · search results</p>
+
+  <!-- The component -->
+  <section class="card-catalog" aria-label="Search results">
+    <div class="card-catalog__inner">
+      <div class="card-catalog__head">
+        <p class="card-catalog__kicker">Search · the card catalog</p>
+        <h2 class="card-catalog__heading">Every answer is a card, filed where it belongs.</h2>
+        <p class="card-catalog__standfirst">Type a word and the drawers open: each result is a card with a call number, the drawer it was filed under, and the subject headings it answers to — so you can see why it came up. The count is the real number of cards pulled, for the query you typed. Nothing here is guessed.</p>
+      </div>
+
+      <div class="card-catalog__paper">
+        <label class="search__label" for="catalog-search">Search the catalog</label>
+        <input id="catalog-search" type="search" value="invoice" placeholder="Try “invoice”, “pricing”, or “refunds”">
+
+        <div class="drawers" id="drawers" role="group" aria-label="Choose a drawer"></div>
+
+        <p class="count-line" id="count-line" role="status"></p>
+
+        <div class="empty" id="empty" hidden>
+          <p class="empty__title">Nothing filed under “<span id="empty-query"></span>”.</p>
+          <p class="empty__body" id="empty-body"></p>
+        </div>
+
+        <ul class="cards" id="cards"></ul>
+      </div>
+
+      <p class="card-catalog__footnote">Sample catalog — results, call numbers, and subjects are placeholders. Wire them to the real search index; never print a count you did not count.</p>
+    </div>
+  </section>
+
+  <script>
+    var RESULTS = [
+      {
+        callNumber: "658.15",
+        title: "How we write an invoice",
+        section: "Guides",
+        excerpt: "Every line on the check carries its reason in plain English. Credits are their own lines, never silently netted, and the total is the sum of the lines you can see.",
+        subjects: ["billing", "receipts", "plain language"],
+        href: "/guides/how-we-write-an-invoice"
+      },
+      {
+        callNumber: "658.16",
+        title: "Reading your first invoice",
+        section: "Guides",
+        excerpt: "What each line means, in the order it appears on the page — and the one number to check first if the total looks wrong.",
+        subjects: ["billing", "first time"],
+        href: "/guides/reading-your-first-invoice"
+      },
+      {
+        callNumber: "658.19",
+        title: "Refunds, credits, and the lines between them",
+        section: "Guides",
+        excerpt: "A refund returns money. A credit moves it to next month. The invoice says which one it is, in words, on the line itself.",
+        subjects: ["billing", "refunds", "credits"],
+        href: "/guides/refunds-credits"
+      },
+      {
+        callNumber: "332.02",
+        title: "The Check — an invoice that reads like a receipt",
+        section: "Components",
+        excerpt: "The invoice as a restaurant check: line items with plain-English reasons, a rotated PAID stamp, and a tear-off stub with the totals.",
+        subjects: ["billing", "invoice", "components"],
+        href: "/components/the-check"
+      },
+      {
+        callNumber: "332.04",
+        title: "Menu Pricing — prices on a bistro menu",
+        section: "Components",
+        excerpt: "Prices set like a menu, with the featured tier stamped rather than glowing. Every price printed before anyone commits to anything.",
+        subjects: ["pricing", "components"],
+        href: "/components/menu-pricing"
+      },
+      {
+        callNumber: "004.11",
+        title: "Where the numbers live",
+        section: "Docs",
+        excerpt: "The index of every number this site prints — prices, counts, dates — and the page each one comes from, so nothing is a mystery figure.",
+        subjects: ["index", "sources"],
+        href: "/docs/where-the-numbers-live"
+      }
+    ];
+
+    var searchInput = document.getElementById("catalog-search");
+    var drawersEl = document.getElementById("drawers");
+    var countEl = document.getElementById("count-line");
+    var emptyEl = document.getElementById("empty");
+    var emptyQueryEl = document.getElementById("empty-query");
+    var emptyBodyEl = document.getElementById("empty-body");
+    var cardsEl = document.getElementById("cards");
+    var drawer = "All";
+
+    var sections = [];
+    RESULTS.forEach(function (card) {
+      if (sections.indexOf(card.section) === -1) sections.push(card.section);
+    });
+
+    function escapeHtml(s) {
+      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function matchesQuery(card, query) {
+      var q = query.trim().toLowerCase();
+      if (q === "") return true;
+      var haystack = [card.title, card.excerpt, card.section, card.callNumber,
+        card.subjects.join(" ")].join(" ").toLowerCase();
+      return q.split(/\s+/).every(function (token) { return haystack.indexOf(token) !== -1; });
+    }
+
+    function renderDrawers() {
+      var html = "";
+      ["All"].concat(sections).forEach(function (section) {
+        var count = section === "All"
+          ? RESULTS.length
+          : RESULTS.filter(function (c) { return c.section === section; }).length;
+        var label = section === "All" ? "All drawers" : "Drawer — " + section;
+        html += '<button type="button" class="drawer' + (drawer === section ? " drawer--chosen" : "") +
+          '" data-section="' + escapeHtml(section) + '" aria-pressed="' + (drawer === section) + '">' +
+          escapeHtml(label) + ' <span class="drawer__count">(' + count + ")</span></button>";
+      });
+      drawersEl.innerHTML = html;
+      drawersEl.querySelectorAll(".drawer").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          drawer = btn.getAttribute("data-section");
+          render();
+        });
+      });
+    }
+
+    function render() {
+      renderDrawers();
+      var query = searchInput.value;
+      var trimmed = query.trim();
+      var pulled = RESULTS.filter(function (card) {
+        return (drawer === "All" || card.section === drawer) && matchesQuery(card, query);
+      });
+
+      countEl.textContent = trimmed === ""
+        ? RESULTS.length + " card" + (RESULTS.length === 1 ? "" : "s") + " on file — type a word to search the catalog."
+        : pulled.length + " card" + (pulled.length === 1 ? "" : "s") + " pulled for “" + trimmed + "”.";
+
+      if (pulled.length === 0) {
+        emptyEl.hidden = false;
+        cardsEl.innerHTML = "";
+        emptyQueryEl.textContent = trimmed;
+        emptyBodyEl.textContent = "The catalog holds " + RESULTS.length + " cards across " +
+          sections.length + " drawers — " + sections.join(", ") +
+          ". Try a shorter word, check the spelling, or open a drawer above and browse what is actually there. No guesses offered.";
+        return;
+      }
+
+      emptyEl.hidden = true;
+      var html = "";
+      pulled.forEach(function (card) {
+        html += '<li class="card">' +
+          '<p class="card__meta"><span class="card__call">' + escapeHtml(card.callNumber) + "</span>" +
+          '<span class="card__drawer">Filed under ' + escapeHtml(card.section) + "</span></p>" +
+          '<h3 class="card__title"><a href="' + escapeHtml(card.href) + '">' + escapeHtml(card.title) + "</a></h3>" +
+          '<p class="card__excerpt">' + escapeHtml(card.excerpt) + "</p>" +
+          '<p class="card__subjects">Subjects: ' + escapeHtml(card.subjects.join(" · ")) + "</p>" +
+          '<p class="card__open"><a href="' + escapeHtml(card.href) + '">Open the card →</a></p>' +
+          "</li>";
+      });
+      cardsEl.innerHTML = html;
+    }
+
+    searchInput.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>

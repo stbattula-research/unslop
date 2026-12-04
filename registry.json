@@ -1062,6 +1062,40 @@
         "consultation booking",
         "service appointment"
       ]
+    },
+    {
+      "description": "Search results page as a library card catalog: every result is a card with a call number, the drawer it was filed under, and the subject headings it answers to, so the visitor can see why it came up; the count line prints the real number of cards pulled for the actual query, drawer tabs filter by section, and a query with no matches says so plainly and prints the query back.",
+      "intents": [
+        "search results page",
+        "site search results",
+        "search results",
+        "search page",
+        "site search",
+        "search results with filters",
+        "filter search results",
+        "no results page",
+        "search results layout",
+        "search interface",
+        "search my site",
+        "results page"
+      ],
+      "name": "search-results",
+      "notFor": [
+        "command palette",
+        "keyboard shortcut",
+        "autocomplete only",
+        "search input only",
+        "documentation page",
+        "faq"
+      ],
+      "title": "The Card Catalog",
+      "url": "https://raw.githubusercontent.com/stbattula-research/unslop/main/r/search-results.json",
+      "useCases": [
+        "site search results page",
+        "documentation search results",
+        "blog search results",
+        "help center search results"
+      ]
     }
   ],
   "name": "unslop"

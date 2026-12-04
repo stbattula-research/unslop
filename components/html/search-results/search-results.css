@@ -1,0 +1,262 @@
+/* The Card Catalog — search results as a library card catalog.
+   A catalog card is printed on paper: catalog paper in both modes, no
+   dark variant. Flat color, ink and card red, serif titles, mono call
+   numbers, labels, and counts. Interactive — the visitor types a word
+   and the drawers filter, or opens one drawer at a time. The count
+   line prints the real number of cards pulled for the actual query;
+   a query with no matches says so plainly and prints the query back. */
+
+body {
+  margin: 0;
+  background: #f6f1e3;
+  color: #221c14;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.demo-note {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(34, 28, 20, 0.5);
+}
+
+.demo-note a {
+  color: #8f2d20;
+}
+
+.card-catalog__inner {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+.card-catalog__head {
+  border-bottom: 4px double #221c14;
+  padding-bottom: 1.25rem;
+}
+
+.card-catalog__kicker {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #8f2d20;
+}
+
+.card-catalog__heading {
+  margin: 0.5rem 0 0;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 2.25rem;
+  line-height: 1.15;
+  font-weight: 900;
+}
+
+.card-catalog__standfirst {
+  margin: 0.75rem 0 0;
+  max-width: 36rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(34, 28, 20, 0.8);
+}
+
+.card-catalog__paper {
+  margin-top: 1.5rem;
+  border: 2px solid #221c14;
+  background: #fbf7ec;
+  padding: 1.25rem;
+}
+
+.search__label {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #8f2d20;
+}
+
+#catalog-search {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin-top: 0.5rem;
+  border: 2px solid #221c14;
+  background: transparent;
+  padding: 0.625rem 0.75rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.125rem;
+  color: #221c14;
+}
+
+#catalog-search::placeholder {
+  color: rgba(34, 28, 20, 0.4);
+}
+
+#catalog-search:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #8f2d20;
+}
+
+.drawers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.drawer {
+  min-width: 0;
+  cursor: pointer;
+  border: 2px solid rgba(34, 28, 20, 0.4);
+  background: transparent;
+  padding: 0.375rem 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #221c14;
+}
+
+.drawer--chosen {
+  border-color: #221c14;
+  background: #221c14;
+  color: #fbf7ec;
+}
+
+.drawer__count {
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.count-line {
+  margin: 1rem 0 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #221c14;
+}
+
+.empty {
+  margin-top: 1rem;
+  border-top: 1px dashed rgba(34, 28, 20, 0.25);
+  padding-top: 1rem;
+}
+
+.empty__title {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.empty__body {
+  margin: 0.5rem 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(34, 28, 20, 0.8);
+}
+
+.cards {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  border-top: 1px dashed rgba(34, 28, 20, 0.25);
+  padding: 1rem 0;
+}
+
+.card:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.card__meta {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.card__call {
+  color: #8f2d20;
+}
+
+.card__drawer {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(34, 28, 20, 0.6);
+}
+
+.card__title {
+  margin: 0.375rem 0 0;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  font-weight: 900;
+  overflow-wrap: break-word;
+}
+
+.card__title a {
+  color: #221c14;
+  text-decoration: underline;
+  text-decoration-color: #8f2d20;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.card__excerpt {
+  margin: 0.375rem 0 0;
+  max-width: 36rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(34, 28, 20, 0.8);
+  overflow-wrap: break-word;
+}
+
+.card__subjects {
+  margin: 0.5rem 0 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: rgba(34, 28, 20, 0.6);
+  overflow-wrap: break-word;
+}
+
+.card__open {
+  margin: 0.375rem 0 0;
+  font-size: 0.875rem;
+}
+
+.card__open a {
+  font-weight: 700;
+  color: #8f2d20;
+  text-underline-offset: 2px;
+}
+
+.card-catalog__footnote {
+  margin: 1rem 0 0;
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: rgba(34, 28, 20, 0.5);
+}
+
+@media (min-width: 48rem) {
+  .card-catalog__paper {
+    padding: 1.5rem;
+  }
+}
