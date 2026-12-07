@@ -286,6 +286,12 @@ def test_search_results_query_ranks_card_catalog_first():
     assert matches[0][1] >= unslop.CONFIDENCE_FLOOR
 
 
+def test_case_study_query_ranks_case_file_first():
+    matches = unslop.find_matches("case study page showing a client success story with results and metrics", top=3)
+    assert matches[0][0]["name"] == "case-study"
+    assert matches[0][1] >= unslop.CONFIDENCE_FLOOR
+
+
 def test_waitlist_query_ranks_ticketwindow_first():
     matches = unslop.find_matches("waitlist signup early access join the waitlist for my launch", top=3)
     assert matches[0][0]["name"] == "waitlist"

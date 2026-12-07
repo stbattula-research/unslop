@@ -1096,6 +1096,38 @@
         "blog search results",
         "help center search results"
       ]
+    },
+    {
+      "description": "Case study page as a detective's case file: the verdict comes first \u2014 three numbers, each with its measurement window and its source \u2014 then the story filed as three exhibits (situation, intervention, result), a before-and-after evidence table, a sworn statement in the client's own words, and a line saying what the file does not prove.",
+      "intents": [
+        "case study",
+        "case study page",
+        "customer case study",
+        "success story",
+        "client story",
+        "case study layout",
+        "customer story",
+        "proof case study",
+        "results story",
+        "b2b case study",
+        "client success story",
+        "case study template"
+      ],
+      "name": "case-study",
+      "notFor": [
+        "blog index",
+        "testimonials only",
+        "changelog",
+        "press release"
+      ],
+      "title": "The Case File",
+      "url": "https://raw.githubusercontent.com/stbattula-research/unslop/main/r/case-study.json",
+      "useCases": [
+        "b2b case study page",
+        "client success story",
+        "agency case study",
+        "results story page"
+      ]
     }
   ],
   "name": "unslop"
