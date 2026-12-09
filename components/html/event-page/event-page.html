@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unslop — The Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="event-page.css">
+</head>
+<body>
+  <p class="demo-note"><a href="../index.html">← Unslop catalog</a> · event page</p>
+
+  <!-- The component -->
+  <section class="invitation" aria-label="Event invitation">
+    <div class="invitation__inner">
+      <div class="invitation__card">
+        <p class="invitation__kicker"><span>Event · the invitation</span><span>Harbor &amp; Finch Press</span></p>
+        <p class="invitation__cordially">You are cordially invited</p>
+        <h2 class="invitation__heading">Letterpress, Live</h2>
+        <p class="invitation__occasion">An evening at the print shop</p>
+        <p class="invitation__standfirst">An evening at the print shop: one press, one color, forty impressions, and your name set in type. Come and watch the machine work, then work it yourself. This page is the whole invitation — the date, the place, the price, and the program are all above the reply card, because a guest should never have to register to find out what they are registering for.</p>
+
+        <div class="invitation__facts">
+          <div class="invitation__fact">
+            <p class="invitation__label">When</p>
+            <p class="invitation__value">Saturday, December 12, 2026</p>
+            <p class="invitation__sub">6:00–9:00 PM · Central Time</p>
+          </div>
+          <div class="invitation__fact">
+            <p class="invitation__label">Where</p>
+            <p class="invitation__value">The Print Shop</p>
+            <p class="invitation__sub">214 Alder Street, Portland, OR 97204</p>
+          </div>
+          <div class="invitation__fact">
+            <p class="invitation__label">Admission</p>
+            <p class="invitation__value">$25</p>
+            <p class="invitation__sub">Materials included · One print to take home · Coffee, and the smell of fresh ink</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="invitation__program">
+        <p class="invitation__label">The order of service</p>
+        <ul class="program">
+          <li class="program__row">
+            <span class="program__time">6:00 PM</span>
+            <span class="program__body">
+              <span class="program__title">Doors — ink mixing at the long table</span>
+              <span class="program__detail">Coffee, and the smell of fresh ink.</span>
+            </span>
+          </li>
+          <li class="program__row">
+            <span class="program__time">6:30 PM</span>
+            <span class="program__body">
+              <span class="program__title">The press, running</span>
+              <span class="program__detail">One plate, one color, forty impressions — and what can go wrong.</span>
+            </span>
+          </li>
+          <li class="program__row">
+            <span class="program__time">7:15 PM</span>
+            <span class="program__body">
+              <span class="program__title">Print your own</span>
+              <span class="program__detail">Set your name in type. Pull the lever. Keep the print.</span>
+            </span>
+          </li>
+          <li class="program__row">
+            <span class="program__time">8:30 PM</span>
+            <span class="program__body">
+              <span class="program__title">Show and tell</span>
+              <span class="program__detail">Every print on the wall, in the order it came off the press.</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="invitation__reply" id="reply-card">
+        <form id="reply-form">
+          <p class="invitation__label invitation__label--row"><span>The reply card</span><span>Reply by Thursday, December 10, 2026</span></p>
+          <div class="reply__fields">
+            <label class="reply__field">
+              <span class="reply__field-label">Name</span>
+              <input type="text" id="reply-name" required placeholder="Your name">
+            </label>
+            <label class="reply__field">
+              <span class="reply__field-label">Email</span>
+              <input type="email" id="reply-email" required placeholder="you@example.com">
+            </label>
+            <label class="reply__field reply__field--narrow">
+              <span class="reply__field-label">Guests</span>
+              <select id="reply-guests">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+              </select>
+            </label>
+          </div>
+          <p class="reply__submit"><button type="submit">Send the reply →</button></p>
+          <p class="reply__note">Three fields, that is all. No countdown, no seats-left counter — the reply-by date is the only deadline, and it is printed above.</p>
+        </form>
+        <div class="reply__received" id="reply-received" hidden>
+          <p class="invitation__label">Reply received</p>
+          <p class="reply__received-heading" id="reply-received-heading">You are on the list.</p>
+          <p class="reply__received-meta" id="reply-received-meta">Reply Nº 047 · 1 guest · Saturday, December 12, 2026, 6:00–9:00 PM · The Print Shop</p>
+          <p class="reply__received-body">The details will come by email. If you cannot make it, write and say so — the seat goes to the next name on the list.</p>
+        </div>
+      </div>
+
+      <p class="invitation__footnote">Sample invitation — the event, the date, the venue, and the price are placeholders. Wire in a real event: print the date, the time zone, the place, and the price before the reply card, and keep the reply-by date real.</p>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      var form = document.getElementById("reply-form");
+      var received = document.getElementById("reply-received");
+      var heading = document.getElementById("reply-received-heading");
+      var meta = document.getElementById("reply-received-meta");
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var name = document.getElementById("reply-name").value.trim();
+        var guests = document.getElementById("reply-guests").value;
+        heading.textContent = name ? "You are on the list, " + name + "." : "You are on the list.";
+        meta.textContent =
+          "Reply Nº 047 · " + guests + (guests === "1" ? " guest" : " guests") +
+          " · Saturday, December 12, 2026, 6:00–9:00 PM · The Print Shop";
+        form.hidden = true;
+        received.hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>

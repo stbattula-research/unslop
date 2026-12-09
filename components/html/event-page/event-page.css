@@ -1,0 +1,321 @@
+/* The Invitation — an event page staged as a printed invitation.
+   An invitation is printed on paper: invitation paper in both modes,
+   no dark variant. Flat color, ink and press red, serif event name,
+   mono dates, labels, and reply numbers. Static — an invitation does
+   not move. The date, time zone, place, and price are printed before
+   the reply card; the reply-by date is the only deadline. No
+   countdown, no seats-left counter. */
+
+body {
+  margin: 0;
+  background: #f6f1e3;
+  color: #221c14;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.demo-note {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(34, 28, 20, 0.5);
+}
+
+.demo-note a {
+  color: #8f2d20;
+}
+
+.invitation__inner {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+.invitation__card {
+  border: 2px solid #221c14;
+  background: #fbf7ec;
+  padding: 1.25rem;
+}
+
+.invitation__kicker {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #8f2d20;
+}
+
+.invitation__cordially {
+  margin: 1rem 0 0;
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #8f2d20;
+}
+
+.invitation__heading {
+  margin: 0.5rem 0 0;
+  text-align: center;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 3rem;
+  line-height: 1.1;
+  font-weight: 900;
+  overflow-wrap: break-word;
+}
+
+.invitation__occasion {
+  margin: 0.5rem 0 0;
+  text-align: center;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.invitation__standfirst {
+  margin: 0.75rem auto 0;
+  max-width: 36rem;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(34, 28, 20, 0.8);
+}
+
+.invitation__facts {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid #221c14;
+  display: grid;
+  gap: 1rem;
+  text-align: center;
+}
+
+.invitation__fact {
+  min-width: 0;
+}
+
+.invitation__label {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #8f2d20;
+}
+
+.invitation__label--row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.invitation__value {
+  margin: 0.25rem 0 0;
+  font-size: 1rem;
+  line-height: 1.4;
+  font-weight: 700;
+  overflow-wrap: break-word;
+}
+
+.invitation__sub {
+  margin: 0.125rem 0 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: rgba(34, 28, 20, 0.7);
+  overflow-wrap: break-word;
+}
+
+.invitation__program {
+  margin-top: 2rem;
+}
+
+.program {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.program__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  padding: 0.75rem 0;
+  border-top: 1px dashed rgba(34, 28, 20, 0.25);
+}
+
+.program__row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.program__time {
+  width: 5rem;
+  flex-shrink: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #8f2d20;
+}
+
+.program__body {
+  min-width: 0;
+  flex: 1;
+}
+
+.program__title {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.4;
+  font-weight: 700;
+  overflow-wrap: break-word;
+}
+
+.program__detail {
+  display: block;
+  margin-top: 0.125rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: rgba(34, 28, 20, 0.6);
+  overflow-wrap: break-word;
+}
+
+.invitation__reply {
+  margin-top: 2rem;
+  border: 2px solid #221c14;
+  background: #fbf7ec;
+  padding: 1.25rem;
+}
+
+.reply__fields {
+  margin-top: 1rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.reply__field {
+  display: block;
+  min-width: 0;
+}
+
+.reply__field-label {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.reply__field input,
+.reply__field select {
+  margin-top: 0.25rem;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  border: 2px solid #221c14;
+  background: #f6f1e3;
+  padding: 0.5rem 0.75rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  color: #221c14;
+  outline: none;
+}
+
+.reply__field input:focus,
+.reply__field select:focus {
+  border-color: #8f2d20;
+}
+
+.reply__field input::placeholder {
+  color: rgba(34, 28, 20, 0.4);
+}
+
+.reply__submit {
+  margin: 1rem 0 0;
+}
+
+.reply__submit button {
+  border: 2px solid #221c14;
+  background: #221c14;
+  color: #fbf7ec;
+  padding: 0.75rem 1.25rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.reply__note {
+  margin: 0.5rem 0 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: rgba(34, 28, 20, 0.6);
+}
+
+.reply__received-heading {
+  margin: 0.75rem 0 0;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  font-weight: 900;
+  overflow-wrap: break-word;
+}
+
+.reply__received-meta {
+  margin: 0.5rem 0 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: rgba(34, 28, 20, 0.7);
+  overflow-wrap: break-word;
+}
+
+.reply__received-body {
+  margin: 0.5rem 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(34, 28, 20, 0.8);
+}
+
+.invitation__footnote {
+  margin: 1rem 0 0;
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: rgba(34, 28, 20, 0.5);
+}
+
+@media (min-width: 48rem) {
+  .invitation__card,
+  .invitation__reply {
+    padding: 1.5rem;
+  }
+
+  .invitation__facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .reply__fields {
+    grid-template-columns: 1fr 1fr 5rem;
+  }
+}

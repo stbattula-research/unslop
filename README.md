@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-amber.svg)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![Components](https://img.shields.io/badge/components-36%20%C3%97%202-blue.svg)](#component-catalog)
+[![Components](https://img.shields.io/badge/components-37%20%C3%97%202-blue.svg)](#component-catalog)
 
 AI tools build websites fast. They also build websites that all look the same: the purple gradient, the centered pill-badge hero, the glassmorphism cards, the "revolutionize your workflow" copy. You can spot one in two seconds.
 
@@ -52,7 +52,7 @@ Other useful forms:
 
 ```bash
 ./unslop find "hero for my landing page" --top 2   # show only the top 2 matches
-./unslop list                                      # list all 36 components
+./unslop list                                      # list all 37 components
 ./unslop skill "critique my design"                # search the skill index
 ./unslop skill --list                              # list router, design-intel, prompt-shaper
 ```
@@ -93,7 +93,7 @@ Unslop is one kit for AI-built websites that don't look AI-built — components,
 
 | Piece | What it does | Start here |
 |---|---|---|
-| **Components** | 36 human-grade components × 2 stacks (React+Tailwind, HTML/CSS) | [catalog](#component-catalog) |
+| **Components** | 37 human-grade components × 2 stacks (React+Tailwind, HTML/CSS) | [catalog](#component-catalog) |
 | **Router** | `./unslop find "<need>"` scores intent → component, installs it; also routes to skills; suggests prompt-shaper when a query is too vague | [`skills/unslop-router/SKILL.md`](skills/unslop-router/SKILL.md) |
 | **MCP server** | `search_components` / `get_component` / `install_component` / `audit_site` / `shape_prompt` as native tool calls (stdio) — components + pre-launch audit + prompt shaping, same scoring as the router | [`servers/unslop-mcp/`](servers/unslop-mcp/) |
 | **Design Intel** | Senior-designer judgment as rules: type scale, spacing rhythm, ink/paper/accent discipline, genre-picked layouts, copy voice + a 15-question self-critique review | [`skills/design-intel/SKILL.md`](skills/design-intel/SKILL.md) |
@@ -144,6 +144,7 @@ Agent entry point: [`SKILL.md`](SKILL.md) — discovery, install, restyle rules,
 | 34 | The Appointment Book | Appointment booking as a desk diary: the book opens on the first day with a free slot, the first open slot already pencilled in, taken times printed struck through instead of hidden, details last in three fields with no account, and the confirmation is the entry itself written into the book with a BOOKED stamp | [`r/booking.json`](r/booking.json) | [`components/html/booking/`](components/html/booking/) |
 | 35 | The Card Catalog | Search results as a library card catalog: every result is a card with a call number, the drawer it was filed under, and the subject headings it answers to; the count line prints the real number of cards pulled for the actual query, drawer tabs filter by section, and a query with no matches says so plainly and prints the query back | [`r/search-results.json`](r/search-results.json) | [`components/html/search-results/`](components/html/search-results/) |
 | 36 | The Case File | Case study page as a detective's case file: the verdict comes first — three numbers, each with its measurement window and its source — then the story filed as three exhibits (situation, intervention, result), a before-and-after evidence table, a sworn statement in the client's own words, and a line saying what the file does not prove | [`r/case-study.json`](r/case-study.json) | [`components/html/case-study/`](components/html/case-study/) |
+| 37 | The Invitation | Event page as a printed invitation: the date, time zone, place, and price are engraved up top, the program is the order of service with real times, and the RSVP is a reply card with a real reply-by date — no countdown timer, no fake seats-left counter | [`r/event-page.json`](r/event-page.json) | [`components/html/event-page/`](components/html/event-page/) |
 
 Preview every HTML component with no build step: open [`components/html/index.html`](components/html/index.html) in a browser.
 

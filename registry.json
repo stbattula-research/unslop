@@ -1128,6 +1128,38 @@
         "agency case study",
         "results story page"
       ]
+    },
+    {
+      "description": "Event page as a printed invitation: the date, time zone, place, and price are engraved up top, the program is the order of service with real times, and the RSVP is a reply card with a real reply-by date \u2014 no countdown timer, no fake seats-left counter.",
+      "intents": [
+        "event page",
+        "event",
+        "rsvp",
+        "invitation",
+        "event invitation",
+        "conference page",
+        "workshop page",
+        "event details",
+        "event registration",
+        "meetup page",
+        "rsvp form",
+        "event landing page"
+      ],
+      "name": "event-page",
+      "notFor": [
+        "appointment booking",
+        "waitlist",
+        "ticket sales",
+        "hero"
+      ],
+      "title": "The Invitation",
+      "url": "https://raw.githubusercontent.com/stbattula-research/unslop/main/r/event-page.json",
+      "useCases": [
+        "event page",
+        "conference or workshop page",
+        "rsvp page",
+        "event invitation page"
+      ]
     }
   ],
   "name": "unslop"
