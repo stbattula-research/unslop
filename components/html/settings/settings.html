@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unslop — The Fuse Box</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <p class="demo-note"><a href="../index.html">← Unslop catalog</a> · settings page</p>
+
+  <!-- The component -->
+  <section class="fusebox" aria-label="Settings">
+    <div class="fusebox__inner">
+      <p class="fusebox__kicker"><span>Settings · the fuse box</span><span>Harbor &amp; Finch</span></p>
+      <h2 class="fusebox__heading">Every switch, labelled.</h2>
+      <p class="fusebox__standfirst">A fuse box works because someone wrote, in pencil, what each switch cuts. Settings deserve the same courtesy: every switch below says what it does, who it affects, and what happens when you flip it — before you flip it.</p>
+      <p class="fusebox__saved" id="saved-line" aria-live="polite">Switches save the moment you flip them. Nothing here waits for a Save button.</p>
+
+      <div class="fusebox__group">
+        <p class="fusebox__group-head"><span class="fusebox__group-title">Your circuits</span><span class="fusebox__scope">Affects only you</span></p>
+        <ul class="circuits">
+          <li class="circuit">
+            <span class="circuit__number">F-01</span>
+            <span class="circuit__body">
+              <span class="circuit__label">Email notifications</span>
+              <span class="circuit__consequence">One email when someone replies to you. No digest, no marketing.</span>
+            </span>
+            <button type="button" class="circuit__switch is-on" role="switch" aria-checked="true" aria-label="Email notifications" data-label="Email notifications"><span aria-hidden="true">●</span> On</button>
+          </li>
+          <li class="circuit">
+            <span class="circuit__number">F-02</span>
+            <span class="circuit__body">
+              <span class="circuit__label">Weekly summary</span>
+              <span class="circuit__consequence">A Monday-morning summary of your week. Off means silence.</span>
+            </span>
+            <button type="button" class="circuit__switch" role="switch" aria-checked="false" aria-label="Weekly summary" data-label="Weekly summary"><span aria-hidden="true">○</span> Off</button>
+          </li>
+          <li class="circuit">
+            <span class="circuit__number">F-03</span>
+            <span class="circuit__body">
+              <span class="circuit__label">Public profile</span>
+              <span class="circuit__consequence">Anyone with the link can see your name and photo. Your work stays private.</span>
+            </span>
+            <button type="button" class="circuit__switch" role="switch" aria-checked="false" aria-label="Public profile" data-label="Public profile"><span aria-hidden="true">○</span> Off</button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="fusebox__group">
+        <p class="fusebox__group-head"><span class="fusebox__group-title">Workspace circuits</span><span class="fusebox__scope">Affects everyone — 12 people</span></p>
+        <ul class="circuits">
+          <li class="circuit">
+            <span class="circuit__number">F-04</span>
+            <span class="circuit__body">
+              <span class="circuit__label">Guest invites</span>
+              <span class="circuit__consequence">Any member can invite guests. Guests see only what they are invited to.</span>
+            </span>
+            <button type="button" class="circuit__switch is-on" role="switch" aria-checked="true" aria-label="Guest invites" data-label="Guest invites"><span aria-hidden="true">●</span> On</button>
+          </li>
+          <li class="circuit">
+            <span class="circuit__number">F-05</span>
+            <span class="circuit__body">
+              <span class="circuit__label">Search-engine indexing</span>
+              <span class="circuit__consequence">Published pages can appear in search results. Turning this off hides new pages; old listings fade on their own schedule.</span>
+            </span>
+            <button type="button" class="circuit__switch" role="switch" aria-checked="false" aria-label="Search-engine indexing" data-label="Search-engine indexing"><span aria-hidden="true">○</span> Off</button>
+          </li>
+          <li class="circuit">
+            <span class="circuit__number">F-06</span>
+            <span class="circuit__body">
+              <span class="circuit__label">Two-factor sign-in</span>
+              <span class="circuit__consequence">Every member needs a second code to sign in.</span>
+              <span class="circuit__locked">Locked by your workspace admin — ask them to change it.</span>
+            </span>
+            <button type="button" class="circuit__switch is-on" role="switch" aria-checked="true" aria-label="Two-factor sign-in" data-label="Two-factor sign-in" disabled><span aria-hidden="true">●</span> On</button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="fusebox__danger" id="danger-box">
+        <p class="fusebox__danger-title">The main breaker</p>
+        <div id="danger-armed">
+          <p class="fusebox__danger-body">Deleting this workspace cuts power to everything: 12 members lose access, published pages come down, and billing stops at the end of the current period. You have 14 days to restore it; after that, the data is gone for good.</p>
+          <label class="fusebox__confirm">
+            <span>Type Harbor &amp; Finch to arm the breaker</span>
+            <input type="text" id="confirm-input" placeholder="Harbor &amp; Finch">
+          </label>
+          <button type="button" class="fusebox__danger-button" id="danger-button" disabled>Delete this workspace</button>
+        </div>
+        <p class="fusebox__danger-body" id="danger-done" hidden>Deletion scheduled. Harbor &amp; Finch will be deleted in 14 days — restore it any time before then from the email we just sent the workspace owner. (Demo: nothing was actually deleted.)</p>
+      </div>
+
+      <p class="fusebox__footnote">Sample panel — the workspace, the circuits, and the counts are placeholders. Wire in real settings: label every switch with its consequence, group by who is affected, and never show a switch that silently does nothing.</p>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      var saved = document.getElementById("saved-line");
+      var switches = document.querySelectorAll(".circuit__switch");
+      switches.forEach(function (button) {
+        button.addEventListener("click", function () {
+          var on = button.getAttribute("aria-checked") !== "true";
+          button.setAttribute("aria-checked", String(on));
+          button.classList.toggle("is-on", on);
+          button.innerHTML = '<span aria-hidden="true">' + (on ? "●" : "○") + "</span> " + (on ? "On" : "Off");
+          saved.textContent = button.getAttribute("data-label") + " is now " + (on ? "on" : "off") + " — saved.";
+        });
+      });
+      var input = document.getElementById("confirm-input");
+      var dangerButton = document.getElementById("danger-button");
+      input.addEventListener("input", function () {
+        dangerButton.disabled = input.value !== "Harbor & Finch";
+      });
+      dangerButton.addEventListener("click", function () {
+        document.getElementById("danger-armed").hidden = true;
+        document.getElementById("danger-done").hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>

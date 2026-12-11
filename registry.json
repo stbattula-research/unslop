@@ -1160,6 +1160,38 @@
         "rsvp page",
         "event invitation page"
       ]
+    },
+    {
+      "description": "Settings page as a labelled fuse box: every switch is a numbered circuit with its consequence printed in plain words, grouped by who it affects, a locked switch says who locked it, and the destructive action is the main breaker \u2014 apart at the bottom, naming what it cuts, armed only by typing the workspace name.",
+      "intents": [
+        "settings page",
+        "settings",
+        "preferences",
+        "account settings",
+        "workspace settings",
+        "notification settings",
+        "privacy settings",
+        "toggle settings",
+        "danger zone",
+        "delete account settings",
+        "user settings",
+        "app settings"
+      ],
+      "name": "settings",
+      "notFor": [
+        "command palette",
+        "cookie consent",
+        "onboarding checklist",
+        "profile page"
+      ],
+      "title": "The Fuse Box",
+      "url": "https://raw.githubusercontent.com/stbattula-research/unslop/main/r/settings.json",
+      "useCases": [
+        "saas settings page",
+        "account preferences page",
+        "workspace settings with danger zone",
+        "notification preferences"
+      ]
     }
   ],
   "name": "unslop"

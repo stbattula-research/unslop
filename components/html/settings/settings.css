@@ -1,0 +1,325 @@
+/* The Fuse Box — a settings page staged as a labelled fuse panel.
+   Flat panel grey, ink, and safety orange; serif headings, mono
+   circuit numbers and switch labels. Every switch carries its
+   consequence in plain words, grouped by who it affects. A locked
+   switch says who locked it. The main breaker sits apart, names
+   what it cuts, and needs the workspace name typed back. Static,
+   except the switches themselves. */
+
+body {
+  margin: 0;
+  background: #e9e6da;
+  color: #20241f;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.demo-note {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(32, 36, 31, 0.5);
+}
+
+.demo-note a {
+  color: #b3401e;
+}
+
+.fusebox__inner {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+.fusebox__kicker {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #b3401e;
+}
+
+.fusebox__heading {
+  margin: 0.75rem 0 0;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 3rem;
+  line-height: 1.1;
+  font-weight: 900;
+  overflow-wrap: break-word;
+}
+
+.fusebox__standfirst {
+  margin: 0.75rem 0 0;
+  max-width: 36rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(32, 36, 31, 0.8);
+}
+
+.fusebox__saved {
+  margin: 1rem 0 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: rgba(32, 36, 31, 0.6);
+  overflow-wrap: break-word;
+}
+
+.fusebox__group {
+  margin-top: 2rem;
+}
+
+.fusebox__group-head {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #20241f;
+}
+
+.fusebox__group-title {
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+
+.fusebox__scope {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #b3401e;
+}
+
+.circuits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.circuit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px dashed rgba(32, 36, 31, 0.25);
+}
+
+.circuit__number {
+  width: 3rem;
+  flex-shrink: 0;
+  padding-top: 0.25rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #b3401e;
+}
+
+.circuit__body {
+  min-width: 0;
+  flex: 1;
+}
+
+.circuit__label {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.4;
+  font-weight: 700;
+  overflow-wrap: break-word;
+}
+
+.circuit__consequence {
+  display: block;
+  margin-top: 0.125rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: rgba(32, 36, 31, 0.7);
+  overflow-wrap: break-word;
+}
+
+.circuit__locked {
+  display: block;
+  margin-top: 0.125rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: #b3401e;
+  overflow-wrap: break-word;
+}
+
+.circuit__switch {
+  flex-shrink: 0;
+  border: 2px solid rgba(32, 36, 31, 0.4);
+  background: transparent;
+  color: rgba(32, 36, 31, 0.6);
+  padding: 0.375rem 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.circuit__switch.is-on {
+  border-color: #20241f;
+  background: #20241f;
+  color: #e9e6da;
+}
+
+.circuit__switch:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.fusebox__danger {
+  margin-top: 2.5rem;
+  border: 2px solid #b3401e;
+  padding: 1.25rem;
+}
+
+.fusebox__danger-title {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #b3401e;
+}
+
+.fusebox__danger-body {
+  margin: 0.75rem 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+.fusebox__confirm {
+  display: block;
+  margin-top: 1rem;
+}
+
+.fusebox__confirm span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.fusebox__confirm input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin-top: 0.5rem;
+  border: 2px solid rgba(32, 36, 31, 0.4);
+  background: transparent;
+  color: inherit;
+  padding: 0.5rem 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.875rem;
+}
+
+.fusebox__danger-button {
+  margin-top: 1rem;
+  border: 2px solid #b3401e;
+  background: #b3401e;
+  color: #f6f1e3;
+  padding: 0.5rem 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.fusebox__danger-button:disabled {
+  background: transparent;
+  color: rgba(179, 64, 30, 0.5);
+  cursor: not-allowed;
+}
+
+.fusebox__footnote {
+  margin: 1.5rem 0 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: rgba(32, 36, 31, 0.6);
+  overflow-wrap: break-word;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #171a17;
+    color: #e9e6da;
+  }
+
+  .demo-note {
+    color: rgba(233, 230, 218, 0.5);
+  }
+
+  .demo-note a,
+  .fusebox__kicker,
+  .fusebox__scope,
+  .circuit__number,
+  .circuit__locked,
+  .fusebox__danger-title {
+    color: #e07a4f;
+  }
+
+  .fusebox__standfirst {
+    color: rgba(233, 230, 218, 0.8);
+  }
+
+  .fusebox__saved,
+  .fusebox__footnote {
+    color: rgba(233, 230, 218, 0.6);
+  }
+
+  .fusebox__group-head {
+    border-bottom-color: #e9e6da;
+  }
+
+  .circuit {
+    border-bottom-color: rgba(233, 230, 218, 0.25);
+  }
+
+  .circuit__consequence {
+    color: rgba(233, 230, 218, 0.7);
+  }
+
+  .circuit__switch {
+    border-color: rgba(233, 230, 218, 0.4);
+    color: rgba(233, 230, 218, 0.6);
+  }
+
+  .circuit__switch.is-on {
+    border-color: #e9e6da;
+    background: #e9e6da;
+    color: #171a17;
+  }
+
+  .fusebox__confirm input {
+    border-color: rgba(233, 230, 218, 0.4);
+  }
+
+  .fusebox__danger-button:disabled {
+    color: rgba(224, 122, 79, 0.5);
+  }
+}

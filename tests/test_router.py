@@ -304,6 +304,12 @@ def test_waitlist_query_ranks_ticketwindow_first():
     assert matches[0][1] >= unslop.CONFIDENCE_FLOOR
 
 
+def test_settings_query_ranks_fuse_box_first():
+    matches = unslop.find_matches("settings page with toggles for notification preferences and a danger zone", top=3)
+    assert matches[0][0]["name"] == "settings"
+    assert matches[0][1] >= unslop.CONFIDENCE_FLOOR
+
+
 # --- prompt-shaper trigger: vague queries don't guess a component ---
 
 
