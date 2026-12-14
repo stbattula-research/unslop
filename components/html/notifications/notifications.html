@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unslop — The Pigeonholes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="notifications.css">
+</head>
+<body>
+  <p class="demo-note"><a href="../index.html">← Unslop catalog</a> · notifications inbox</p>
+
+  <!-- The component -->
+  <section class="pigeon" aria-label="Notifications">
+    <div class="pigeon__inner">
+      <p class="pigeon__kicker"><span>Notifications · the pigeonholes</span><span id="count-line">3 unread of 6</span></p>
+      <h2 class="pigeon__heading">Your mail, sorted.</h2>
+      <p class="pigeon__standfirst">A mailroom wall works because every slot is labelled and nothing is hidden to make the count look smaller. Each letter below says what happened, to what, and when — and it stays unread until you say otherwise.</p>
+      <div class="pigeon__controls">
+        <button type="button" class="pigeon__tab is-active" data-filter="all" aria-pressed="true">All letters (6)</button>
+        <button type="button" class="pigeon__tab" data-filter="unread" aria-pressed="false" id="unread-tab">Unread (3)</button>
+        <button type="button" class="pigeon__mark-all" id="mark-all">Mark all read</button>
+      </div>
+      <p class="pigeon__sorted" id="sorted-line" aria-live="polite">Opening this wall marked nothing read. A letter is read when you file it.</p>
+      <p class="pigeon__caught-up" id="caught-up" hidden>All caught up — every letter on the wall has been read. Switch to All letters to see them again; reading never deletes.</p>
+      <div class="pigeon__group" data-group>
+        <p class="pigeon__group-head"><span class="pigeon__group-title">Today</span><span class="pigeon__group-count" data-group-count>3 letters</span></p>
+        <ul class="letters">
+          <li class="letter" data-letter data-unread="true">
+            <span class="letter__slot">P-01</span>
+            <span class="letter__body">
+              <span class="letter__title" data-title>Maya commented on Billing Q3 <span class="letter__stamp" data-stamp>New</span></span>
+              <span class="letter__detail">“The refund line needs a second pair of eyes before Friday.”</span>
+              <span class="letter__meta">Mention · 9:41 AM · <span data-state>unread</span></span>
+            </span>
+            <span class="letter__buttons">
+            <button type="button" class="letter__action">Open the thread</button>
+            <button type="button" class="letter__mark" data-mark data-title-text="Maya commented on Billing Q3">Mark read</button>
+            </span>
+          </li>
+          <li class="letter" data-letter data-unread="true">
+            <span class="letter__slot">P-02</span>
+            <span class="letter__body">
+              <span class="letter__title" data-title>The Tuesday deploy failed its checks <span class="letter__stamp" data-stamp>New</span></span>
+              <span class="letter__detail">Two checks failed; nothing reached production. The log names both.</span>
+              <span class="letter__meta">System · 8:07 AM · <span data-state>unread</span></span>
+            </span>
+            <span class="letter__buttons">
+            <button type="button" class="letter__action">Read the log</button>
+            <button type="button" class="letter__mark" data-mark data-title-text="The Tuesday deploy failed its checks">Mark read</button>
+            </span>
+          </li>
+          <li class="letter" data-letter data-unread="false">
+            <span class="letter__slot">P-03</span>
+            <span class="letter__body">
+              <span class="letter__title is-read" data-title>Invoice 1042 was paid <span class="letter__stamp" data-stamp hidden>New</span></span>
+              <span class="letter__detail">Harbor &amp; Finch paid in full. The receipt is filed with the invoice.</span>
+              <span class="letter__meta">Billing · 7:15 AM · <span data-state>read</span></span>
+            </span>
+            <span class="letter__buttons">
+            <button type="button" class="letter__mark" data-mark data-title-text="Invoice 1042 was paid">Mark unread</button>
+            </span>
+          </li>
+        </ul>
+      </div>
+      <div class="pigeon__group" data-group>
+        <p class="pigeon__group-head"><span class="pigeon__group-title">Yesterday</span><span class="pigeon__group-count" data-group-count>2 letters</span></p>
+        <ul class="letters">
+          <li class="letter" data-letter data-unread="true">
+            <span class="letter__slot">P-04</span>
+            <span class="letter__body">
+              <span class="letter__title" data-title>Jonas asked you to review the onboarding draft <span class="letter__stamp" data-stamp>New</span></span>
+              <span class="letter__detail">Four pages, comments open. He asked for the first two by Thursday.</span>
+              <span class="letter__meta">Review · 4:52 PM · <span data-state>unread</span></span>
+            </span>
+            <span class="letter__buttons">
+            <button type="button" class="letter__action">Open the draft</button>
+            <button type="button" class="letter__mark" data-mark data-title-text="Jonas asked you to review the onboarding draft">Mark read</button>
+            </span>
+          </li>
+          <li class="letter" data-letter data-unread="false">
+            <span class="letter__slot">P-05</span>
+            <span class="letter__body">
+              <span class="letter__title is-read" data-title>Your March export is ready <span class="letter__stamp" data-stamp hidden>New</span></span>
+              <span class="letter__detail">The file is kept for 30 days, then deleted whether you fetched it or not.</span>
+              <span class="letter__meta">System · 11:03 AM · <span data-state>read</span></span>
+            </span>
+            <span class="letter__buttons">
+            <button type="button" class="letter__mark" data-mark data-title-text="Your March export is ready">Mark unread</button>
+            </span>
+          </li>
+        </ul>
+      </div>
+      <div class="pigeon__group" data-group>
+        <p class="pigeon__group-head"><span class="pigeon__group-title">Earlier</span><span class="pigeon__group-count" data-group-count>1 letters</span></p>
+        <ul class="letters">
+          <li class="letter" data-letter data-unread="false">
+            <span class="letter__slot">P-06</span>
+            <span class="letter__body">
+              <span class="letter__title is-read" data-title>Priya joined Harbor &amp; Finch <span class="letter__stamp" data-stamp hidden>New</span></span>
+              <span class="letter__detail">She was added by Maya and can see the projects she was invited to.</span>
+              <span class="letter__meta">Workspace · Mon 2:20 PM · <span data-state>read</span></span>
+            </span>
+            <span class="letter__buttons">
+            <button type="button" class="letter__mark" data-mark data-title-text="Priya joined Harbor & Finch">Mark unread</button>
+            </span>
+          </li>
+        </ul>
+      </div>
+      <p class="pigeon__footnote">Sample wall — the letters, times, and counts are placeholders. Wire in real notifications: name the object in every title, print a real time, and never mark a letter read just because the panel opened.</p>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      var letters = Array.prototype.slice.call(document.querySelectorAll("[data-letter]"));
+      var sorted = document.getElementById("sorted-line");
+      var countLine = document.getElementById("count-line");
+      var unreadTab = document.getElementById("unread-tab");
+      var markAll = document.getElementById("mark-all");
+      var caughtUp = document.getElementById("caught-up");
+      var filter = "all";
+      function unreadCount() {
+        return letters.filter(function (l) { return l.getAttribute("data-unread") === "true"; }).length;
+      }
+      function render() {
+        var unread = unreadCount();
+        countLine.textContent = unread === 0 ? "All caught up" : unread + " unread of " + letters.length;
+        unreadTab.textContent = "Unread (" + unread + ")";
+        markAll.disabled = unread === 0;
+        caughtUp.hidden = !(filter === "unread" && unread === 0);
+        letters.forEach(function (letter) {
+          var isUnread = letter.getAttribute("data-unread") === "true";
+          letter.hidden = filter === "unread" && !isUnread;
+          letter.querySelector("[data-stamp]").hidden = !isUnread;
+          letter.querySelector("[data-state]").textContent = isUnread ? "unread" : "read";
+          letter.querySelector("[data-title]").classList.toggle("is-read", !isUnread);
+          letter.querySelector("[data-mark]").textContent = isUnread ? "Mark read" : "Mark unread";
+        });
+        document.querySelectorAll("[data-group]").forEach(function (group) {
+          var visible = group.querySelectorAll("[data-letter]:not([hidden])").length;
+          group.hidden = visible === 0;
+          group.querySelector("[data-group-count]").textContent = visible + (visible === 1 ? " letter" : " letters");
+        });
+      }
+      letters.forEach(function (letter) {
+        letter.querySelector("[data-mark]").addEventListener("click", function (event) {
+          var nowUnread = letter.getAttribute("data-unread") !== "true";
+          letter.setAttribute("data-unread", String(nowUnread));
+          sorted.textContent = (nowUnread ? "Back in the unread pile: " : "Filed as read: ") + event.currentTarget.getAttribute("data-title-text") + ".";
+          render();
+        });
+      });
+      document.querySelectorAll("[data-filter]").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          filter = tab.getAttribute("data-filter");
+          document.querySelectorAll("[data-filter]").forEach(function (t) {
+            t.classList.toggle("is-active", t === tab);
+            t.setAttribute("aria-pressed", String(t === tab));
+          });
+          render();
+        });
+      });
+      markAll.addEventListener("click", function () {
+        letters.forEach(function (l) { l.setAttribute("data-unread", "false"); });
+        sorted.textContent = "Every letter filed as read. The wall is clear.";
+        render();
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>

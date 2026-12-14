@@ -1,0 +1,340 @@
+/* The Pigeonholes — a notifications inbox staged as a mailroom
+   wall of labelled slots. Flat mailroom cream, ink, and postmark
+   red; serif headings, mono slot numbers and stamps. Every letter
+   names what happened and the thing it happened to, unread is a
+   NEW stamp plus a heavier title (never colour alone), and
+   nothing is marked read until the reader files it. */
+
+body {
+  margin: 0;
+  background: #f3ecdc;
+  color: #2b2118;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.demo-note {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(43, 33, 24, 0.5);
+}
+
+.demo-note a {
+  color: #a63d22;
+}
+
+.pigeon__inner {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+.pigeon__kicker {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #a63d22;
+}
+
+.pigeon__heading {
+  margin: 0.75rem 0 0;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 3rem;
+  line-height: 1.1;
+  font-weight: 900;
+  overflow-wrap: break-word;
+}
+
+.pigeon__standfirst {
+  margin: 0.75rem 0 0;
+  max-width: 36rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(43, 33, 24, 0.8);
+}
+
+.pigeon__controls {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pigeon__tab,
+.pigeon__mark-all,
+.letter__action,
+.letter__mark {
+  border: 2px solid;
+  padding: 0.375rem 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.pigeon__tab {
+  border-color: rgba(43, 33, 24, 0.4);
+  color: rgba(43, 33, 24, 0.6);
+}
+
+.pigeon__tab.is-active {
+  border-color: #2b2118;
+  background: #2b2118;
+  color: #f3ecdc;
+}
+
+.pigeon__mark-all {
+  border-color: #a63d22;
+  color: #a63d22;
+}
+
+.pigeon__mark-all:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.pigeon__sorted {
+  margin: 0.75rem 0 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: rgba(43, 33, 24, 0.6);
+}
+
+.pigeon__caught-up {
+  margin: 2rem 0 0;
+  border: 2px dashed rgba(43, 33, 24, 0.3);
+  padding: 1.25rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.pigeon__group {
+  margin-top: 2rem;
+}
+
+.pigeon__group-head {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  border-bottom: 2px solid #2b2118;
+  padding-bottom: 0.5rem;
+}
+
+.pigeon__group-title {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+
+.pigeon__group-count {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #a63d22;
+}
+
+.letters {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.letter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem 1rem;
+  border-bottom: 1px dashed rgba(43, 33, 24, 0.25);
+  padding: 1rem 0;
+}
+
+.letter[hidden],
+.pigeon__group[hidden] {
+  display: none;
+}
+
+.letter__slot {
+  width: 3rem;
+  flex-shrink: 0;
+  padding-top: 0.25rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #a63d22;
+}
+
+.letter__body {
+  min-width: 0;
+  flex: 1;
+}
+
+.letter__title {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.4;
+  font-weight: 900;
+  overflow-wrap: break-word;
+}
+
+.letter__title.is-read {
+  font-weight: 400;
+}
+
+.letter__stamp {
+  display: inline-block;
+  transform: rotate(-3deg);
+  border: 1px solid #a63d22;
+  padding: 0 0.25rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #a63d22;
+  vertical-align: middle;
+}
+
+.letter__stamp[hidden] {
+  display: none;
+}
+
+.letter__detail {
+  display: block;
+  margin-top: 0.125rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+  color: rgba(43, 33, 24, 0.7);
+}
+
+.letter__meta {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: rgba(43, 33, 24, 0.55);
+}
+
+.letter__buttons {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.375rem;
+}
+
+.letter__action {
+  border-color: #2b2118;
+  background: #2b2118;
+  color: #f3ecdc;
+}
+
+.letter__mark {
+  border-color: rgba(43, 33, 24, 0.4);
+  color: rgba(43, 33, 24, 0.7);
+}
+
+.pigeon__footnote {
+  margin: 1.5rem 0 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: rgba(43, 33, 24, 0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #1d1712;
+    color: #f3ecdc;
+  }
+
+  .demo-note {
+    color: rgba(243, 236, 220, 0.5);
+  }
+
+  .demo-note a,
+  .pigeon__kicker,
+  .pigeon__group-count,
+  .letter__slot,
+  .letter__stamp {
+    color: #e08a6d;
+  }
+
+  .letter__stamp {
+    border-color: #e08a6d;
+  }
+
+  .pigeon__standfirst {
+    color: rgba(243, 236, 220, 0.8);
+  }
+
+  .pigeon__tab {
+    border-color: rgba(243, 236, 220, 0.4);
+    color: rgba(243, 236, 220, 0.6);
+  }
+
+  .pigeon__tab.is-active,
+  .letter__action {
+    border-color: #f3ecdc;
+    background: #f3ecdc;
+    color: #1d1712;
+  }
+
+  .pigeon__mark-all {
+    border-color: #e08a6d;
+    color: #e08a6d;
+  }
+
+  .pigeon__sorted,
+  .pigeon__footnote {
+    color: rgba(243, 236, 220, 0.6);
+  }
+
+  .pigeon__caught-up {
+    border-color: rgba(243, 236, 220, 0.3);
+  }
+
+  .pigeon__group-head {
+    border-bottom-color: #f3ecdc;
+  }
+
+  .letter {
+    border-bottom-color: rgba(243, 236, 220, 0.25);
+  }
+
+  .letter__detail {
+    color: rgba(243, 236, 220, 0.7);
+  }
+
+  .letter__meta {
+    color: rgba(243, 236, 220, 0.55);
+  }
+
+  .letter__mark {
+    border-color: rgba(243, 236, 220, 0.4);
+    color: rgba(243, 236, 220, 0.7);
+  }
+}

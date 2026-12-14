@@ -310,6 +310,12 @@ def test_settings_query_ranks_fuse_box_first():
     assert matches[0][1] >= unslop.CONFIDENCE_FLOOR
 
 
+def test_notifications_query_ranks_pigeonholes_first():
+    matches = unslop.find_matches("notification inbox with unread mentions and mark all read", top=3)
+    assert matches[0][0]["name"] == "notifications"
+    assert matches[0][1] >= unslop.CONFIDENCE_FLOOR
+
+
 # --- prompt-shaper trigger: vague queries don't guess a component ---
 
 

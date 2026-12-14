@@ -1192,6 +1192,36 @@
         "workspace settings with danger zone",
         "notification preferences"
       ]
+    },
+    {
+      "description": "Notifications inbox as a mailroom wall of pigeonholes: every notification is a letter in a numbered slot naming what happened and the thing it happened to, unread is a NEW stamp plus a heavier title \u2014 never colour alone \u2014 opening the wall marks nothing read, and 'all caught up' says something different from 'nothing here yet'.",
+      "intents": [
+        "notifications",
+        "notification inbox",
+        "notification center",
+        "unread notifications",
+        "activity inbox",
+        "mentions inbox",
+        "alerts inbox",
+        "notification panel",
+        "in-app notifications"
+      ],
+      "name": "notifications",
+      "notFor": [
+        "notification settings",
+        "settings page",
+        "email inbox",
+        "chat messages",
+        "announcement bar"
+      ],
+      "title": "The Pigeonholes",
+      "url": "https://raw.githubusercontent.com/stbattula-research/unslop/main/r/notifications.json",
+      "useCases": [
+        "saas notification center",
+        "app activity inbox",
+        "mentions and reviews inbox",
+        "unread notifications panel"
+      ]
     }
   ],
   "name": "unslop"
