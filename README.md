@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-amber.svg)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![Components](https://img.shields.io/badge/components-39%20%C3%97%202-blue.svg)](#component-catalog)
+[![Components](https://img.shields.io/badge/components-40%20%C3%97%202-blue.svg)](#component-catalog)
 
 AI tools build websites fast. They also build websites that all look the same: the purple gradient, the centered pill-badge hero, the glassmorphism cards, the "revolutionize your workflow" copy. You can spot one in two seconds.
 
@@ -52,7 +52,7 @@ Other useful forms:
 
 ```bash
 ./unslop find "hero for my landing page" --top 2   # show only the top 2 matches
-./unslop list                                      # list all 39 components
+./unslop list                                      # list all 40 components
 ./unslop skill "critique my design"                # search the skill index
 ./unslop skill --list                              # list router, design-intel, prompt-shaper
 ```
@@ -93,7 +93,7 @@ Unslop is one kit for AI-built websites that don't look AI-built — components,
 
 | Piece | What it does | Start here |
 |---|---|---|
-| **Components** | 39 human-grade components × 2 stacks (React+Tailwind, HTML/CSS) | [catalog](#component-catalog) |
+| **Components** | 40 human-grade components × 2 stacks (React+Tailwind, HTML/CSS) | [catalog](#component-catalog) |
 | **Router** | `./unslop find "<need>"` scores intent → component, installs it; also routes to skills; suggests prompt-shaper when a query is too vague | [`skills/unslop-router/SKILL.md`](skills/unslop-router/SKILL.md) |
 | **MCP server** | `search_components` / `get_component` / `install_component` / `audit_site` / `shape_prompt` as native tool calls (stdio) — components + pre-launch audit + prompt shaping, same scoring as the router | [`servers/unslop-mcp/`](servers/unslop-mcp/) |
 | **Design Intel** | Senior-designer judgment as rules: type scale, spacing rhythm, ink/paper/accent discipline, genre-picked layouts, copy voice + a 15-question self-critique review | [`skills/design-intel/SKILL.md`](skills/design-intel/SKILL.md) |
@@ -147,6 +147,7 @@ Agent entry point: [`SKILL.md`](SKILL.md) — discovery, install, restyle rules,
 | 37 | The Invitation | Event page as a printed invitation: the date, time zone, place, and price are engraved up top, the program is the order of service with real times, and the RSVP is a reply card with a real reply-by date — no countdown timer, no fake seats-left counter | [`r/event-page.json`](r/event-page.json) | [`components/html/event-page/`](components/html/event-page/) |
 | 38 | The Fuse Box | Settings page as a labelled fuse box: every switch a numbered circuit with its consequence in plain words, grouped by who it affects, locked switches say who locked them, and the destructive action is the main breaker — apart, named, armed by typing the workspace name | [`r/settings.json`](r/settings.json) | [`components/html/settings/`](components/html/settings/) |
 | 39 | The Pigeonholes | Notifications inbox as a mailroom wall of pigeonholes: every notification a letter in a numbered slot naming what happened and to what, unread as a NEW stamp plus a heavier title, opening the wall marks nothing read, and 'all caught up' is not the same state as 'nothing here yet' | [`r/notifications.json`](r/notifications.json) | [`components/html/notifications/`](components/html/notifications/) |
+| 40 | The Parcel Counter | File upload as a post-office parcel counter: the rules — accepted types, size limit, parcel count — are printed before you queue, every file is weighed in the open and stamped accepted or refused with the reason written next to it, one refusal never blocks the batch, and nothing is handed over until you press the button | [`r/file-upload.json`](r/file-upload.json) | [`components/html/file-upload/`](components/html/file-upload/) |
 
 Preview every HTML component with no build step: open [`components/html/index.html`](components/html/index.html) in a browser.
 

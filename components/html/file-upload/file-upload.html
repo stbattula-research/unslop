@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unslop — The Parcel Counter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="file-upload.css">
+</head>
+<body>
+  <p class="demo-note"><a href="../index.html">← Unslop catalog</a> · file upload</p>
+
+  <!-- The component -->
+  <section class="counter" aria-label="File upload">
+    <div class="counter__inner">
+      <p class="counter__kicker"><span>File upload · the parcel counter</span><span id="count-line" aria-live="polite">2 accepted · 2 refused</span></p>
+      <h2 class="counter__heading">Hand it over the counter.</h2>
+      <p class="counter__standfirst">The rules are printed before you queue, not discovered after. Every file is weighed in front of you, refused parcels say why, and nothing leaves the counter until you say so.</p>
+
+      <div class="counter__drop" id="drop">
+        <p class="counter__drop-title" id="drop-title">Place parcels here</p>
+        <p class="counter__rules">PDF, PNG, JPG · up to 25 MB each · 10 at a time</p>
+        <button type="button" class="counter__browse" id="browse">Browse files</button>
+        <input type="file" id="picker" multiple accept=".pdf,.png,.jpg" class="counter__picker" aria-label="Choose files to weigh at the counter">
+        <p class="counter__drop-note">Dragging is the shortcut, never the only way in.</p>
+      </div>
+
+      <p class="counter__manifest-head">The manifest — every parcel, weighed in the open</p>
+      <p class="counter__empty" id="empty" hidden>The counter is empty. Nothing has been accepted, refused, or quietly dropped — there is simply nothing here yet.</p>
+      <ul class="manifest" id="manifest"></ul>
+
+      <div class="counter__handover">
+        <button type="button" class="counter__send" id="send">Hand over 2 parcels</button>
+        <p class="counter__send-note" id="send-note" aria-live="polite">Refused parcels stay on the counter. They are never sent, and they never block the rest.</p>
+      </div>
+
+      <p class="counter__footnote">Demo counter: the parcels above are samples and nothing is uploaded. Wire the hand-over button to your storage and the accepted files are handed over exactly as listed.</p>
+    </div>
+  </section>
+
+  <script>
+    var ACCEPTED = ["pdf", "png", "jpg"];
+    var MAX_MB = 25;
+    var MAX_FILES = 10;
+    var parcels = [
+      { id: "contract", name: "signed-contract.pdf", sizeMb: 2.4, status: "accepted" },
+      { id: "photo", name: "site-photo.jpg", sizeMb: 8.1, status: "accepted" },
+      { id: "archive", name: "full-archive.zip", sizeMb: 41.6, status: "refused", reason: "Heavier than the 25 MB limit — split it, or send a link instead." },
+      { id: "installer", name: "setup.exe", sizeMb: 12.0, status: "refused", reason: "Not a kind this counter takes. PDF, PNG, or JPG only." }
+    ];
+    var handedOver = false;
+
+    var manifest = document.getElementById("manifest");
+    var empty = document.getElementById("empty");
+    var countLine = document.getElementById("count-line");
+    var send = document.getElementById("send");
+    var sendNote = document.getElementById("send-note");
+    var drop = document.getElementById("drop");
+    var dropTitle = document.getElementById("drop-title");
+    var picker = document.getElementById("picker");
+
+    function formatSize(mb) {
+      return mb < 0.1 ? Math.max(1, Math.round(mb * 1024)) + " KB" : mb.toFixed(1) + " MB";
+    }
+
+    function render() {
+      var accepted = parcels.filter(function (p) { return p.status === "accepted"; });
+      var refused = parcels.filter(function (p) { return p.status === "refused"; });
+      countLine.textContent = accepted.length + " accepted · " + refused.length + " refused";
+      empty.hidden = parcels.length !== 0;
+      manifest.innerHTML = "";
+      parcels.forEach(function (parcel, i) {
+        var li = document.createElement("li");
+        li.className = "parcel";
+        var num = document.createElement("span");
+        num.className = "parcel__num";
+        num.textContent = "PC-" + String(i + 1).padStart(2, "0");
+        var body = document.createElement("span");
+        body.className = "parcel__body";
+        var name = document.createElement("span");
+        name.className = "parcel__name";
+        name.textContent = parcel.name;
+        var stamp = document.createElement("span");
+        stamp.className = "parcel__stamp" + (parcel.status === "refused" ? " parcel__stamp--refused" : "");
+        stamp.textContent = parcel.status === "accepted" ? "Accepted" : "Refused";
+        body.appendChild(name);
+        body.appendChild(document.createTextNode(" "));
+        body.appendChild(stamp);
+        if (parcel.reason) {
+          var reason = document.createElement("span");
+          reason.className = "parcel__reason";
+          reason.textContent = parcel.reason;
+          body.appendChild(reason);
+        }
+        var size = document.createElement("span");
+        size.className = "parcel__size";
+        size.textContent = formatSize(parcel.sizeMb);
+        var take = document.createElement("button");
+        take.type = "button";
+        take.className = "parcel__take";
+        take.textContent = "Take back";
+        take.setAttribute("aria-label", "Take " + parcel.name + " off the counter");
+        take.addEventListener("click", function () {
+          parcels = parcels.filter(function (p) { return p.id !== parcel.id; });
+          handedOver = false;
+          render();
+        });
+        li.appendChild(num);
+        li.appendChild(body);
+        li.appendChild(size);
+        li.appendChild(take);
+        manifest.appendChild(li);
+      });
+      send.disabled = accepted.length === 0;
+      send.textContent = "Hand over " + accepted.length + (accepted.length === 1 ? " parcel" : " parcels");
+      sendNote.textContent = handedOver
+        ? "Handed over. The manifest above is the receipt — it stays until you clear the counter."
+        : refused.length > 0
+          ? "Refused parcels stay on the counter. They are never sent, and they never block the rest."
+          : "Nothing is sent until you press the button.";
+    }
+
+    function weigh(files) {
+      handedOver = false;
+      Array.prototype.forEach.call(files, function (file) {
+        var sizeMb = file.size / (1024 * 1024);
+        var ext = (file.name.split(".").pop() || "").toLowerCase();
+        var parcel = { id: file.name + "-" + file.size + "-" + parcels.length, name: file.name, sizeMb: sizeMb };
+        if (parcels.filter(function (p) { return p.status === "accepted"; }).length >= MAX_FILES) {
+          parcel.status = "refused";
+          parcel.reason = "The counter takes " + MAX_FILES + " parcels at a time — hand these over first.";
+        } else if (ACCEPTED.indexOf(ext) === -1) {
+          parcel.status = "refused";
+          parcel.reason = "Not a kind this counter takes. PDF, PNG, or JPG only.";
+        } else if (sizeMb > MAX_MB) {
+          parcel.status = "refused";
+          parcel.reason = "Heavier than the " + MAX_MB + " MB limit — split it, or send a link instead.";
+        } else {
+          parcel.status = "accepted";
+        }
+        parcels.push(parcel);
+      });
+      render();
+    }
+
+    document.getElementById("browse").addEventListener("click", function () { picker.click(); });
+    picker.addEventListener("change", function () {
+      weigh(picker.files);
+      picker.value = "";
+    });
+    drop.addEventListener("dragover", function (e) {
+      e.preventDefault();
+      drop.classList.add("is-dragging");
+      dropTitle.textContent = "Set them down — the counter is clear.";
+    });
+    drop.addEventListener("dragleave", function () {
+      drop.classList.remove("is-dragging");
+      dropTitle.textContent = "Place parcels here";
+    });
+    drop.addEventListener("drop", function (e) {
+      e.preventDefault();
+      drop.classList.remove("is-dragging");
+      dropTitle.textContent = "Place parcels here";
+      weigh(e.dataTransfer.files);
+    });
+    send.addEventListener("click", function () {
+      handedOver = true;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

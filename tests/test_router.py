@@ -316,6 +316,12 @@ def test_notifications_query_ranks_pigeonholes_first():
     assert matches[0][1] >= unslop.CONFIDENCE_FLOOR
 
 
+def test_file_upload_query_ranks_parcel_counter_first():
+    matches = unslop.find_matches("file upload dropzone with drag and drop and size limits", top=3)
+    assert matches[0][0]["name"] == "file-upload"
+    assert matches[0][1] >= unslop.CONFIDENCE_FLOOR
+
+
 # --- prompt-shaper trigger: vague queries don't guess a component ---
 
 

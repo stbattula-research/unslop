@@ -1222,6 +1222,34 @@
         "mentions and reviews inbox",
         "unread notifications panel"
       ]
+    },
+    {
+      "description": "File upload as a post-office parcel counter: the rules (accepted types, size limit, parcel count) are printed before you queue, every file is weighed in the open and stamped accepted or refused with the reason written next to it, one refusal never blocks the batch, and nothing is handed over until you press the button.",
+      "intents": [
+        "file upload",
+        "upload files",
+        "drag and drop upload",
+        "dropzone",
+        "attach files",
+        "file picker",
+        "document upload",
+        "image upload"
+      ],
+      "name": "file-upload",
+      "notFor": [
+        "download",
+        "file manager",
+        "photo gallery",
+        "order tracking"
+      ],
+      "title": "The Parcel Counter",
+      "url": "https://raw.githubusercontent.com/stbattula-research/unslop/main/r/file-upload.json",
+      "useCases": [
+        "saas document upload",
+        "attach files to a form",
+        "drag and drop file picker",
+        "upload with size and type limits"
+      ]
     }
   ],
   "name": "unslop"
