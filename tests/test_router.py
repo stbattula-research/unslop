@@ -322,6 +322,12 @@ def test_file_upload_query_ranks_parcel_counter_first():
     assert matches[0][1] >= unslop.CONFIDENCE_FLOOR
 
 
+def test_billing_query_ranks_rent_book_first():
+    matches = unslop.find_matches("billing settings page to manage subscription, cancel, renewal date and next charge", top=3)
+    assert matches[0][0]["name"] == "billing"
+    assert matches[0][1] >= unslop.CONFIDENCE_FLOOR
+
+
 # --- prompt-shaper trigger: vague queries don't guess a component ---
 
 

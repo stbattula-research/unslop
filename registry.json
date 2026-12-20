@@ -1250,6 +1250,36 @@
         "drag and drop file picker",
         "upload with size and type limits"
       ]
+    },
+    {
+      "description": "Billing / subscription page as a landlord's rent book: the current plan, the next charge amount and date with the card it will hit, usage against limits with overage prices, and past payments stamped paid, failed, or refunded \u2014 with change-plan and cancel side by side at exactly the same weight, and cancelling asking one plain question with the consequences printed before the button.",
+      "intents": [
+        "billing page",
+        "billing settings",
+        "manage subscription",
+        "subscription management",
+        "cancel subscription",
+        "change plan",
+        "renewal date",
+        "next charge",
+        "update payment method",
+        "plan usage"
+      ],
+      "name": "billing",
+      "notFor": [
+        "pricing tiers",
+        "checkout",
+        "single invoice",
+        "sign up"
+      ],
+      "title": "The Rent Book",
+      "url": "https://raw.githubusercontent.com/stbattula-research/unslop/main/r/billing.json",
+      "useCases": [
+        "saas billing settings",
+        "manage or cancel a subscription",
+        "show next charge and renewal",
+        "usage against plan limits"
+      ]
     }
   ],
   "name": "unslop"

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unslop — The Rent Book</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="billing.css">
+</head>
+<body>
+  <p class="demo-note"><a href="../index.html">← Unslop catalog</a> · billing</p>
+
+  <!-- The component -->
+  <section class="book" aria-label="Billing and subscription">
+    <div class="book__inner">
+      <p class="book__kicker"><span>Billing · the rent book</span><span class="book__stamp" id="standing">In good standing</span></p>
+      <h2 class="book__heading">The rent book.</h2>
+      <p class="book__standfirst">What you are on, what you will be charged next and when, how much you have used, and how to leave — all on one page, in that order. Nothing here needs a support ticket.</p>
+
+      <div class="book__tenancy">
+        <div class="book__tenancy-main">
+          <p class="book__label">Current tenancy</p>
+          <p class="book__plan">Studio <span class="book__since">· Tenant since March 2025</span></p>
+        </div>
+        <p class="book__price">$24<span class="book__interval">per month</span></p>
+      </div>
+
+      <div class="book__next" id="next-charge" aria-live="polite">
+        <p class="book__label">Next rent due</p>
+        <p class="book__next-line">$24.00 on 19 January 2027, to the Visa ending 4242.</p>
+        <p class="book__next-note">That is the whole charge — plan, tax, and any overage listed below. Cancel before 19 January 2027 and it never happens.</p>
+      </div>
+      <div class="book__next" id="no-charge" aria-live="polite" hidden>
+        <p class="book__label book__label--red">No next charge</p>
+        <p class="book__next-line">Cancelled. Access runs until 18 January 2027, and the card on file will not be billed again.</p>
+        <button type="button" class="book__button" id="resume">Resume the plan</button>
+      </div>
+
+      <p class="book__section">What you have used</p>
+      <ul class="usage">
+        <li class="usage__row">
+          <div class="usage__head"><span class="usage__name">Seats</span><span class="usage__count">7 of 10 seats</span></div>
+          <div class="usage__bar" role="progressbar" aria-label="Seats: 7 of 10 seats" aria-valuenow="7" aria-valuemin="0" aria-valuemax="10"><div class="usage__fill" style="width:70%"></div></div>
+          <p class="usage__note">Counted daily · $4 per extra seat, billed next cycle</p>
+        </li>
+        <li class="usage__row">
+          <div class="usage__head"><span class="usage__name">Projects</span><span class="usage__count">23 of 25 projects</span></div>
+          <div class="usage__bar" role="progressbar" aria-label="Projects: 23 of 25 projects" aria-valuenow="23" aria-valuemin="0" aria-valuemax="25"><div class="usage__fill" style="width:92%"></div></div>
+          <p class="usage__note">Resets 19 Jan · New projects pause at the limit — nothing is deleted</p>
+        </li>
+        <li class="usage__row">
+          <div class="usage__head"><span class="usage__name">Storage</span><span class="usage__count">41 of 100 GB</span></div>
+          <div class="usage__bar" role="progressbar" aria-label="Storage: 41 of 100 GB" aria-valuenow="41" aria-valuemin="0" aria-valuemax="100"><div class="usage__fill" style="width:41%"></div></div>
+          <p class="usage__note">Resets 19 Jan · $0.10 per extra GB</p>
+        </li>
+      </ul>
+
+      <div class="book__card">
+        <p class="book__card-line"><span class="book__label">Card on file</span> <strong>Visa ending 4242</strong> <span class="book__muted">· Expires 08/2028</span></p>
+        <button type="button" class="book__button" id="update-card">Update card</button>
+      </div>
+
+      <p class="book__section">Past entries — every charge, stamped</p>
+      <ul class="entries">
+        <li class="entry"><span class="entry__num">RB-01</span><span class="entry__body"><span class="entry__name">Studio plan — December</span> <span class="entry__stamp">Paid</span><span class="entry__date">19 Dec 2026</span></span><span class="entry__amount">$24.00</span></li>
+        <li class="entry"><span class="entry__num">RB-02</span><span class="entry__body"><span class="entry__name">Studio plan — November</span> <span class="entry__stamp">Paid</span><span class="entry__date">19 Nov 2026</span></span><span class="entry__amount">$24.00</span></li>
+        <li class="entry"><span class="entry__num">RB-03</span><span class="entry__body"><span class="entry__name">Studio plan — October, 2 extra seats</span> <span class="entry__stamp">Paid</span><span class="entry__date">19 Oct 2026</span></span><span class="entry__amount">$32.00</span></li>
+        <li class="entry"><span class="entry__num">RB-04</span><span class="entry__body"><span class="entry__name">Studio plan — September</span> <span class="entry__stamp entry__stamp--red">Refunded</span><span class="entry__date">19 Sep 2026</span></span><span class="entry__amount">$24.00</span></li>
+      </ul>
+
+      <div class="book__actions" id="actions">
+        <button type="button" class="book__button book__button--wide" id="change-plan">Change plan</button>
+        <button type="button" class="book__button book__button--wide" id="cancel">Cancel subscription</button>
+      </div>
+
+      <div class="book__confirm" id="confirm" hidden>
+        <p class="book__confirm-title">Before you hand back the keys</p>
+        <ul class="book__consequences">
+          <li>No further charges. The card on file is never billed again for this plan.</li>
+          <li>Access continues until the date below — you have already paid for it.</li>
+          <li>Your data stays readable for 90 days after that, then it is deleted.</li>
+          <li>You can resume any time before access ends, at the same price.</li>
+        </ul>
+        <p class="book__confirm-note">Access until <strong>18 January 2027</strong>. That is the whole of it — no survey, no phone call, no second screen.</p>
+        <div class="book__actions">
+          <button type="button" class="book__button book__button--wide book__button--red" id="confirm-cancel">Confirm cancellation</button>
+          <button type="button" class="book__button book__button--wide" id="keep-plan">Keep the plan</button>
+        </div>
+      </div>
+
+      <p class="book__footnote">Demo book: the entries above are samples and no card is charged. Wire the buttons to your billing provider — the dates and amounts printed here should come from it, never from a guess.</p>
+    </div>
+  </section>
+
+  <script>
+    var standing = document.getElementById("standing");
+    var nextCharge = document.getElementById("next-charge");
+    var noCharge = document.getElementById("no-charge");
+    var actions = document.getElementById("actions");
+    var confirm = document.getElementById("confirm");
+
+    document.getElementById("cancel").addEventListener("click", function () {
+      actions.hidden = true;
+      confirm.hidden = false;
+    });
+    document.getElementById("keep-plan").addEventListener("click", function () {
+      confirm.hidden = true;
+      actions.hidden = false;
+    });
+    document.getElementById("confirm-cancel").addEventListener("click", function () {
+      confirm.hidden = true;
+      nextCharge.hidden = true;
+      noCharge.hidden = false;
+      standing.textContent = "Cancelled";
+      standing.classList.add("book__stamp--red");
+    });
+    document.getElementById("resume").addEventListener("click", function () {
+      noCharge.hidden = true;
+      nextCharge.hidden = false;
+      actions.hidden = false;
+      standing.textContent = "In good standing";
+      standing.classList.remove("book__stamp--red");
+    });
+  </script>
+</body>
+</html>
