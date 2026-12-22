@@ -1280,6 +1280,36 @@
         "show next charge and renewal",
         "usage against plan limits"
       ]
+    },
+    {
+      "description": "Referral program page as a letter of introduction: what the friend gets and what you get printed side by side at the same weight, the qualifying step named in plain words, an editable note in the sender's own voice with a copyable link and code, an introductions ledger with per-friend status, and the limits \u2014 cap, expiry, self-referrals excluded \u2014 in the same size type as the promise.",
+      "intents": [
+        "referral program",
+        "refer a friend",
+        "invite friends",
+        "referral link",
+        "invite link",
+        "referral rewards",
+        "give and get",
+        "share with friends",
+        "referral page"
+      ],
+      "name": "referral",
+      "notFor": [
+        "waitlist signup",
+        "newsletter signup",
+        "sign up form",
+        "affiliate marketing",
+        "event invitation"
+      ],
+      "title": "The Letter of Introduction",
+      "url": "https://raw.githubusercontent.com/stbattula-research/unslop/main/r/referral.json",
+      "useCases": [
+        "referral program page",
+        "invite friends for a reward",
+        "share a referral link",
+        "track referred friends"
+      ]
     }
   ],
   "name": "unslop"

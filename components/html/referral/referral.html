@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Letter of Introduction — Unslop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="referral.css">
+</head>
+<body>
+<section class="letter" aria-label="Referral program">
+  <div class="letter__inner">
+    <p class="letter__kicker">
+      <span>Referrals · a letter of introduction</span>
+      <span class="letter__stamp">By introduction</span>
+    </p>
+    <h2 class="letter__heading">Introduce a friend.</h2>
+    <p class="letter__standfirst">You are vouching for us to someone who trusts you. This page says exactly what they get, what you get, and what has to happen first — so the introduction is yours to make with a clear conscience.</p>
+
+    <div class="rewards">
+      <div class="rewards__side">
+        <p class="letter__label">Your friend receives</p>
+        <p class="rewards__amount">$10 off their first order</p>
+        <p class="rewards__note">Applied at their first checkout, with your name on the page so they know who sent them.</p>
+      </div>
+      <div class="rewards__side">
+        <p class="letter__label">You receive</p>
+        <p class="rewards__amount">$10 account credit</p>
+        <p class="rewards__note">Account credit, not cash — it lands within 7 days of that order, after their first paid order. Not at signup, and we do not pretend otherwise.</p>
+      </div>
+    </div>
+
+    <ol class="steps">
+      <li><span class="steps__numeral">I.</span><span><strong>You send the letter.</strong> Copy your link, or open the note below in your own mail app and make it sound like you.</span></li>
+      <li><span class="steps__numeral">II.</span><span><strong>They arrive introduced.</strong> Their page opens with your name and their $10 off their first order — no cold landing, no mystery discount.</span></li>
+      <li><span class="steps__numeral">III.</span><span><strong>Both credits land.</strong> After their first paid order, your credit arrives within 7 days of that order. The ledger below shows every step, including the ones still waiting.</span></li>
+    </ol>
+
+    <p class="letter__label letter__label--section">Your letter — edit it before it goes</p>
+    <div class="note">
+      <p class="note__salutation">Dear friend,</p>
+      <label class="sr-only" for="introduction-message">Message to your friend</label>
+      <textarea id="introduction-message" rows="4">I've been using Ledger &amp; Co. for our invoices and it has quietly saved me an hour a week. This link gets you $10 off your first order — no catch I could find, and I looked.</textarea>
+      <p class="note__signoff">— Maya</p>
+      <div class="note__actions">
+        <p class="note__link" id="referral-link">https://example.com/introduced-by/maya<span>Or the code MAYA-INTRODUCES</span></p>
+        <button class="letter__button" type="button" id="copy-link">Copy the link</button>
+        <a class="letter__button letter__button--red" id="send-mail" href="#">Send by mail</a>
+      </div>
+      <p class="note__status" id="copy-status" aria-live="polite">We never ask for your contacts. One friend, chosen by you, at a time.</p>
+    </div>
+
+    <p class="letter__label letter__label--section">Introductions so far</p>
+    <ul class="ledger">
+      <li><span class="ledger__ref">LI-01</span><span class="ledger__who"><strong>Priya</strong> <span class="ledger__stamp">Reward earned</span><span class="ledger__detail">Introduced 2 Dec 2026 · $10 credit landed 4 Dec</span></span></li>
+      <li><span class="ledger__ref">LI-02</span><span class="ledger__who"><strong>Tom</strong> <span class="ledger__stamp">Joined</span><span class="ledger__detail">Introduced 9 Dec 2026 · Waiting on a first paid order</span></span></li>
+      <li><span class="ledger__ref">LI-03</span><span class="ledger__who"><strong>Ana</strong> <span class="ledger__stamp">Sent</span><span class="ledger__detail">Introduced 14 Dec 2026</span></span></li>
+    </ul>
+
+    <p class="letter__label letter__label--section">The terms, in the same size type as the promise</p>
+    <ul class="terms">
+      <li>Up to 10 rewarded introductions per person, per year. The cap is printed here, not discovered later.</li>
+      <li>Credit expires 12 months after it lands. We email you 30 days before it does.</li>
+      <li>Introducing yourself does not count, and neither does a second account with the same payment card.</li>
+      <li>If your friend's first order is refunded, both credits are withdrawn — we say so now, not then.</li>
+      <li>Your friend sees your name on their page. Nobody is introduced anonymously.</li>
+    </ul>
+
+    <p class="letter__footnote">Demo letter: the link, code, and entries above are samples and nothing is sent. Wire the copy button and the mail link to your referral program — the rewards, cap, and expiry printed here should come from it, never from a guess.</p>
+  </div>
+</section>
+<script>
+(function () {
+  var link = "https://example.com/introduced-by/maya";
+  var message = document.getElementById("introduction-message");
+  var status = document.getElementById("copy-status");
+  var mail = document.getElementById("send-mail");
+
+  function refreshMail() {
+    mail.href = "mailto:?subject=" + encodeURIComponent("An introduction to Ledger & Co.") +
+      "&body=" + encodeURIComponent(message.value + "\n\n" + link + "\n\n— Maya");
+  }
+  message.addEventListener("input", refreshMail);
+  refreshMail();
+
+  document.getElementById("copy-link").addEventListener("click", function () {
+    function done() { status.textContent = "Copied. Paste it wherever your friend actually reads."; }
+    function failed() { status.textContent = "Copying was blocked — select the link above and copy it by hand."; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(done, failed);
+    } else {
+      failed();
+    }
+  });
+})();
+</script>
+</body>
+</html>

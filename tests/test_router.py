@@ -388,3 +388,8 @@ def test_skill_search_ranks_prompt_shaper():
     r = run_cli("skill", "sharpen my prompt")
     assert r.returncode == 0
     assert "Prompt Shaper" in r.stdout
+
+
+def test_referral_query_ranks_letter_of_introduction_first():
+    matches = unslop.find_matches("referral program page to invite friends with a referral link and rewards for both sides", top=3)
+    assert matches[0][0]["name"] == "referral"
