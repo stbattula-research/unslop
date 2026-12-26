@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Manifest — Unslop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="data-table.css">
+</head>
+<body>
+<p class="demo-note"><a href="../index.html">← Unslop catalog</a></p>
+<section class="manifest" aria-label="Data table">
+  <div class="manifest__inner">
+    <p class="manifest__kicker">
+      <span>Records · a shipping manifest</span>
+      <span class="manifest__stamp">Checked twice</span>
+    </p>
+    <h2 class="manifest__heading">Everything on the truck, in writing.</h2>
+    <p class="manifest__standfirst">One line per consignment, a reference number on every line, and totals that add up from the rows in front of you. Filter it, sort it, tick a few lines — the numbers at the bottom follow what you can see.</p>
+
+    <div class="manifest__tools">
+      <div>
+        <label class="manifest__label" for="manifest-filter">Find a line</label>
+        <input id="manifest-filter" type="search" placeholder="Name, place, reference…">
+      </div>
+      <button class="manifest__button" type="button" id="manifest-export">Export these 8 rows (CSV)</button>
+    </div>
+
+    <p class="manifest__count" id="manifest-count" aria-live="polite">Showing 8 of 8 consignments</p>
+
+    <div class="manifest__scroll">
+      <table class="manifest__table" id="manifest-table">
+        <thead>
+          <tr>
+            <th scope="col"><span class="sr-only">Select</span></th>
+            <th scope="col">Ref</th>
+            <th scope="col"><button type="button" data-sort="consignee">Consignee <span aria-hidden="true">↕</span></button></th>
+            <th scope="col"><button type="button" data-sort="destination">Destination <span aria-hidden="true">↕</span></button></th>
+            <th scope="col" class="num"><button type="button" data-sort="weightKg">Weight <span aria-hidden="true">↕</span></button></th>
+            <th scope="col" class="num"><button type="button" data-sort="value">Declared value <span aria-hidden="true">↕</span></button></th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody id="manifest-body"></tbody>
+        <tfoot>
+          <tr>
+            <td></td>
+            <td>Total shown</td>
+            <td></td>
+            <td></td>
+            <td class="num" id="total-weight"></td>
+            <td class="num" id="total-value"></td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <p class="manifest__footnote">Sample manifest. The export button writes a CSV of the visible rows — the same rows the totals describe, never a larger hidden set.</p>
+  </div>
+</section>
+<script>
+(function () {
+  var ROWS = [
+    { ref: "MF-1042", consignee: "Hartley & Sons", destination: "Fort Worth", weightKg: 412, value: 18400, status: "Loaded" },
+    { ref: "MF-1043", consignee: "Blue Mesa Foods", destination: "Amarillo", weightKg: 268, value: 9250, status: "Loaded" },
+    { ref: "MF-1044", consignee: "K. Osei", destination: "Tulsa", weightKg: 96, value: 3120, status: "Held" },
+    { ref: "MF-1045", consignee: "Prairie Print Co.", destination: "Wichita", weightKg: 530, value: 21775, status: "Loaded" },
+    { ref: "MF-1046", consignee: "M. Alvarez", destination: "Dallas", weightKg: 74, value: 1980, status: "Delivered" },
+    { ref: "MF-1047", consignee: "North Loop Books", destination: "Austin", weightKg: 189, value: 6640, status: "Loaded" },
+    { ref: "MF-1048", consignee: "Fenwick Labs", destination: "Houston", weightKg: 341, value: 26900, status: "Held" },
+    { ref: "MF-1049", consignee: "J. Park", destination: "Dallas", weightKg: 58, value: 1245, status: "Delivered" }
+  ];
+  var query = "", sortKey = null, sortAsc = true, selected = {};
+  var body = document.getElementById("manifest-body");
+  var count = document.getElementById("manifest-count");
+  var exportButton = document.getElementById("manifest-export");
+
+  function esc(text) {
+    return String(text).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function money(n) { return "$" + n.toLocaleString("en-US"); }
+  function kg(n) { return n.toLocaleString("en-US") + " kg"; }
+
+  function visibleRows() {
+    var q = query.trim().toLowerCase();
+    var rows = ROWS.filter(function (row) {
+      if (!q) return true;
+      return [row.ref, row.consignee, row.destination, kg(row.weightKg), money(row.value), row.status]
+        .join(" ").toLowerCase().indexOf(q) !== -1;
+    });
+    if (sortKey) {
+      rows.sort(function (a, b) {
+        var av = a[sortKey], bv = b[sortKey];
+        var cmp = typeof av === "number" ? av - bv : String(av).localeCompare(String(bv));
+        return sortAsc ? cmp : -cmp;
+      });
+    }
+    return rows;
+  }
+
+  function render() {
+    var rows = visibleRows();
+    if (rows.length === 0) {
+      body.innerHTML = '<tr><td colspan="7" class="manifest__empty">No consignment matches &ldquo;' +
+        esc(query.trim()) + '&rdquo;. Nothing is hidden — clear the filter and all ' +
+        ROWS.length + ' lines come back.</td></tr>';
+    } else {
+      body.innerHTML = rows.map(function (row) {
+        return "<tr>" +
+          '<td><input type="checkbox" data-select="' + esc(row.ref) + '"' +
+            (selected[row.ref] ? " checked" : "") + ' aria-label="Select ' + esc(row.ref) + '"></td>' +
+          '<td class="ref">' + esc(row.ref) + "</td>" +
+          "<td>" + esc(row.consignee) + "</td>" +
+          "<td>" + esc(row.destination) + "</td>" +
+          '<td class="num">' + kg(row.weightKg) + "</td>" +
+          '<td class="num">' + money(row.value) + "</td>" +
+          '<td><span class="status' + (row.status === "Held" ? " status--held" : "") + '">' +
+            esc(row.status) + "</span></td></tr>";
+      }).join("");
+    }
+    var weight = 0, value = 0;
+    rows.forEach(function (row) { weight += row.weightKg; value += row.value; });
+    document.getElementById("total-weight").textContent = rows.length ? kg(weight) : "";
+    document.getElementById("total-value").textContent = rows.length ? money(value) : "";
+
+    var ticked = ROWS.filter(function (row) { return selected[row.ref]; });
+    var line = "Showing " + rows.length + " of " + ROWS.length + " consignments";
+    if (query.trim()) line += " — filtered by \u201C" + query.trim() + "\u201D";
+    if (ticked.length) {
+      var tw = 0, tv = 0;
+      ticked.forEach(function (row) { tw += row.weightKg; tv += row.value; });
+      line += " · " + ticked.length + " ticked, " + kg(tw) + " weight, " + money(tv) + " declared value";
+    }
+    count.textContent = line;
+    exportButton.textContent = "Export these " + rows.length + " rows (CSV)";
+
+    Array.prototype.forEach.call(body.querySelectorAll("[data-select]"), function (box) {
+      box.addEventListener("change", function () {
+        if (box.checked) selected[box.getAttribute("data-select")] = true;
+        else delete selected[box.getAttribute("data-select")];
+        render();
+      });
+    });
+  }
+
+  document.getElementById("manifest-filter").addEventListener("input", function (event) {
+    query = event.target.value;
+    render();
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-sort]"), function (button) {
+    button.addEventListener("click", function () {
+      var key = button.getAttribute("data-sort");
+      if (sortKey === key) sortAsc = !sortAsc;
+      else { sortKey = key; sortAsc = true; }
+      Array.prototype.forEach.call(document.querySelectorAll("[data-sort]"), function (other) {
+        var arrow = other.querySelector("span");
+        var active = other.getAttribute("data-sort") === sortKey;
+        arrow.textContent = active ? (sortAsc ? "↑" : "↓") : "↕";
+        other.closest("th").setAttribute("aria-sort", active ? (sortAsc ? "ascending" : "descending") : "none");
+      });
+      render();
+    });
+  });
+
+  exportButton.addEventListener("click", function () {
+    function cell(text) { return '"' + String(text).replace(/"/g, '""') + '"'; }
+    var lines = [["Ref", "Consignee", "Destination", "Weight", "Declared value", "Status"].map(cell).join(",")];
+    visibleRows().forEach(function (row) {
+      lines.push([row.ref, row.consignee, row.destination, kg(row.weightKg), money(row.value), row.status].map(cell).join(","));
+    });
+    var blob = new Blob([lines.join("\n")], { type: "text/csv" });
+    var link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "manifest.csv";
+    link.click();
+    URL.revokeObjectURL(link.href);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

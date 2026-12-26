@@ -393,3 +393,8 @@ def test_skill_search_ranks_prompt_shaper():
 def test_referral_query_ranks_letter_of_introduction_first():
     matches = unslop.find_matches("referral program page to invite friends with a referral link and rewards for both sides", top=3)
     assert matches[0][0]["name"] == "referral"
+
+
+def test_data_table_query_ranks_manifest_first():
+    matches = unslop.find_matches("data table of records with sorting, filters, row selection and csv export", top=3)
+    assert matches[0][0]["name"] == "data-table"
