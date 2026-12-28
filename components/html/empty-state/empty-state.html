@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Empty Shelf — Unslop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="empty-state.css">
+</head>
+<body>
+<p class="demo-note"><a href="../index.html">← Unslop catalog</a></p>
+<section class="shelf" aria-label="Empty state">
+  <div class="shelf__inner">
+    <p class="shelf__kicker">
+      <span>Empty state · a library shelf</span>
+      <span class="shelf__stamp">Cause named</span>
+    </p>
+
+    <div class="shelf__tabs" role="tablist" aria-label="Kind of empty">
+      <button type="button" role="tab" data-kind="first-use" aria-selected="true">First use</button>
+      <button type="button" role="tab" data-kind="no-results" aria-selected="false">No results</button>
+      <button type="button" role="tab" data-kind="cleared" aria-selected="false">All cleared</button>
+      <button type="button" role="tab" data-kind="blocked" aria-selected="false">Blocked</button>
+    </div>
+
+    <div aria-live="polite">
+      <p class="shelf__mark" id="shelf-mark">Shelf 04 · Projects</p>
+      <h2 class="shelf__heading" id="shelf-heading">Nothing on this shelf yet.</h2>
+      <p class="shelf__reason" id="shelf-reason">This is where your projects will live. It is empty because you have not made one — not because anything is broken.</p>
+    </div>
+
+    <div class="shelf__board" aria-hidden="true">
+      <div class="shelf__spines">
+        <div class="spine spine--tall"><span>Quarterly report</span></div>
+        <div class="spine spine--short"><span>Website rebuild</span></div>
+        <div class="spine"><span>Hiring plan</span></div>
+        <p class="shelf__sample">← sample,<br>not your data</p>
+      </div>
+      <div class="shelf__plank"></div>
+      <div class="shelf__legs"><span></span><span></span></div>
+    </div>
+
+    <div class="shelf__actions">
+      <button type="button" class="shelf__button" id="shelf-action">Create your first project</button>
+      <a class="shelf__secondary" id="shelf-secondary" href="#templates">or start from a template</a>
+    </div>
+    <p class="shelf__status" id="shelf-status" aria-live="polite"></p>
+
+    <p class="shelf__footnote">The dashed spines are a sample of what belongs here, labeled as one. They are not your data, and they never pretend to be.</p>
+  </div>
+</section>
+<script>
+(function () {
+  var COPY = {
+    "first-use": {
+      heading: "Nothing on this shelf yet.",
+      reason: "This is where your projects will live. It is empty because you have not made one — not because anything is broken.",
+      action: "Create your first project",
+      secondary: "or start from a template",
+      href: "#templates"
+    },
+    "no-results": {
+      heading: "Nothing matches that search.",
+      reason: "Your projects are still here — the search and filters you picked just exclude all of them. Widen the net and they come back.",
+      action: "Clear search and filters",
+      secondary: "or check the spelling",
+      href: "#search-tips"
+    },
+    "cleared": {
+      heading: "Shelf cleared. That was the point.",
+      reason: "Everything that was here is done or filed away. An empty shelf after finished work is a result, not a problem.",
+      action: "Start the next project",
+      secondary: "or look at what you finished",
+      href: "#archive"
+    },
+    "blocked": {
+      heading: "This shelf is locked, not empty.",
+      reason: "There may be projects here, but your account does not have access to them yet. Nothing was deleted — you just cannot see it from here.",
+      action: "Request access",
+      secondary: "or ask a workspace admin",
+      href: "#admins"
+    }
+  };
+  var kind = "first-use";
+  var heading = document.getElementById("shelf-heading");
+  var reason = document.getElementById("shelf-reason");
+  var action = document.getElementById("shelf-action");
+  var secondary = document.getElementById("shelf-secondary");
+  var status = document.getElementById("shelf-status");
+  var tabs = document.querySelectorAll(".shelf__tabs [data-kind]");
+
+  function show(next) {
+    kind = next;
+    var copy = COPY[kind];
+    heading.textContent = copy.heading;
+    reason.textContent = copy.reason;
+    action.textContent = copy.action;
+    secondary.textContent = copy.secondary;
+    secondary.setAttribute("href", copy.href);
+    status.textContent = "";
+    tabs.forEach(function (tab) {
+      tab.setAttribute("aria-selected", tab.dataset.kind === kind ? "true" : "false");
+    });
+  }
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () { show(tab.dataset.kind); });
+  });
+  action.addEventListener("click", function () {
+    status.textContent = "Demo only: in your app this button would " +
+      COPY[kind].action.charAt(0).toLowerCase() + COPY[kind].action.slice(1) + ".";
+  });
+})();
+</script>
+</body>
+</html>

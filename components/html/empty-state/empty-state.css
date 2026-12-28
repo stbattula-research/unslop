@@ -1,0 +1,101 @@
+/* The Empty Shelf — empty state as a library shelf. Flat oak, ink, stamp red. */
+:root {
+  --paper: #f3ead8;
+  --ink: #241c10;
+  --accent: #a63a2a;
+  --oak: #8a6b42;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1d1810;
+    --ink: #f0e6d2;
+    --accent: #e07a63;
+    --oak: #6d5433;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.demo-note { margin: 0; padding: 1rem 1.5rem 0; font-size: 0.85rem; }
+.demo-note a { color: inherit; }
+.shelf { padding: 2.5rem 1.5rem 3.5rem; }
+.shelf__inner { max-width: 48rem; margin: 0 auto; }
+.shelf__kicker {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 0.75rem; margin: 0; padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em;
+}
+.shelf__stamp {
+  border: 2px solid var(--accent); color: var(--accent);
+  padding: 0.15rem 0.5rem; font-weight: 700; transform: rotate(-2deg);
+}
+.shelf__tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+.shelf__tabs button {
+  border: 1px solid var(--ink); background: transparent; color: inherit;
+  padding: 0.4rem 0.75rem; cursor: pointer;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em;
+}
+.shelf__tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+.shelf__mark {
+  margin: 2rem 0 0; opacity: 0.7;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.25em;
+}
+.shelf__heading {
+  margin: 0.5rem 0 0;
+  font-family: "Fraunces", Georgia, serif; font-weight: 600;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.1;
+}
+.shelf__reason { margin: 1rem 0 0; max-width: 36rem; line-height: 1.6; }
+.shelf__board { margin-top: 2.5rem; }
+.shelf__spines { display: flex; align-items: flex-end; gap: 0.5rem; padding: 0 0.5rem; }
+.spine {
+  width: 3.5rem; height: 10rem; flex-shrink: 0;
+  border: 2px dashed color-mix(in srgb, var(--ink) 50%, transparent);
+  display: flex; justify-content: center; padding-top: 0.75rem;
+}
+.spine--tall { height: 11rem; }
+.spine--short { height: 9rem; }
+.spine span {
+  writing-mode: vertical-rl; opacity: 0.6;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.15em;
+  white-space: nowrap; overflow: hidden;
+}
+.shelf__sample {
+  margin: 0 0 0.25rem; opacity: 0.6;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.15em;
+}
+.shelf__plank { height: 0.75rem; background: var(--oak); }
+.shelf__legs { display: flex; justify-content: space-between; padding: 0 1.5rem; }
+.shelf__legs span { width: 0.75rem; height: 1.25rem; background: var(--oak); }
+.shelf__actions {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem 1.25rem; margin-top: 2rem;
+}
+.shelf__button {
+  border: 0; cursor: pointer; background: var(--accent); color: #fdf6e9;
+  padding: 0.8rem 1.25rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em;
+  box-shadow: 4px 4px 0 0 var(--ink);
+}
+.shelf__button:hover { transform: translateY(-2px); }
+.shelf__secondary { color: inherit; font-size: 0.9rem; text-underline-offset: 4px; }
+.shelf__status { margin: 0.75rem 0 0; font-size: 0.9rem; font-style: italic; min-height: 1.2em; }
+.shelf__footnote {
+  margin: 2.5rem 0 0; padding-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  font-size: 0.9rem; font-style: italic; opacity: 0.85;
+}
+@media (max-width: 480px) {
+  .spine { width: 2.75rem; }
+  .shelf__sample { display: none; }
+}

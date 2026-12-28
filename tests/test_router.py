@@ -398,3 +398,8 @@ def test_referral_query_ranks_letter_of_introduction_first():
 def test_data_table_query_ranks_manifest_first():
     matches = unslop.find_matches("data table of records with sorting, filters, row selection and csv export", top=3)
     assert matches[0][0]["name"] == "data-table"
+
+
+def test_empty_state_query_ranks_empty_shelf_first():
+    matches = unslop.find_matches("empty state for a new workspace with nothing here yet and one action to create the first item", top=3)
+    assert matches[0][0]["name"] == "empty-state"
