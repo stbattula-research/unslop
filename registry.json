@@ -1372,6 +1372,35 @@
         "cleared inbox",
         "no access state"
       ]
+    },
+    {
+      "name": "comments",
+      "title": "Letters to the Editor",
+      "description": "Comment section as a newspaper letters page: the count at the top is computed from the letters shown and names how many are held or removed, a removed letter stays as a placeholder with its reason so replies still read, the author's own replies are marked, and a new letter is stamped held for review instead of vanishing.",
+      "url": "https://raw.githubusercontent.com/stbattula-research/unslop/main/r/comments.json",
+      "intents": [
+        "comment section",
+        "comments thread",
+        "discussion thread",
+        "reader comments",
+        "blog comments",
+        "threaded replies",
+        "comment moderation",
+        "held comments",
+        "removed comment"
+      ],
+      "useCases": [
+        "blog article discussion",
+        "product feedback thread",
+        "community comments",
+        "Q&A replies under a post"
+      ],
+      "notFor": [
+        "live chat",
+        "support inbox",
+        "notifications inbox",
+        "testimonials section"
+      ]
     }
   ],
   "name": "unslop"

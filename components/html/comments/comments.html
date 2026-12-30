@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letters to the Editor — Unslop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comments.css">
+</head>
+<body>
+<p class="demo-note"><a href="../index.html">← Unslop catalog</a></p>
+<section class="letters" aria-label="Comments">
+  <div class="letters__inner">
+    <p class="letters__kicker">
+      <span>Comments · letters to the editor</span>
+      <span class="letters__stamp">Moderation printed</span>
+    </p>
+
+    <h2 class="letters__heading">Letters to the Editor</h2>
+    <p class="letters__standfirst">Readers write in. The editor prints what passes the rules below, holds what needs a second look, and says so when a letter is removed — the thread is never quietly rewritten.</p>
+    <p class="letters__count" id="letters-count"></p>
+
+    <div class="letters__rules">
+      <p>House rules</p>
+      <ol>
+        <li>Sign your name. Anonymous letters are held, not published.</li>
+        <li>Argue with the piece, not with the other readers.</li>
+        <li>No private phone numbers, addresses, or email addresses — yours or anyone else's.</li>
+      </ol>
+    </div>
+
+    <div class="letters__list" id="letters-list"></div>
+
+    <form class="letters__form" id="letters-form">
+      <p class="letters__form-title" id="letters-form-title">Write to the editor</p>
+      <div class="letters__fields">
+        <label><span>Your name</span>
+          <input id="letters-name" autocomplete="name" placeholder="Signed letters print first">
+        </label>
+        <label><span>Town (optional)</span>
+          <input id="letters-place" placeholder="McKinney, TX">
+        </label>
+      </div>
+      <label class="letters__body"><span>Your letter</span>
+        <textarea id="letters-body" rows="5" maxlength="1000" placeholder="Sir — your piece claims…"></textarea>
+      </label>
+      <p class="letters__form-foot">
+        <span id="letters-chars">0 of 1000 characters · an editor reads every letter before it prints</span>
+        <span class="letters__form-actions">
+          <button type="button" class="letters__quiet" id="letters-cancel-reply" hidden>Write a new letter instead</button>
+          <button type="submit" class="letters__button">Send the letter</button>
+        </span>
+      </p>
+      <p class="letters__notice" id="letters-notice" aria-live="polite"></p>
+    </form>
+
+    <p class="letters__footnote">Counts on this page are computed from the letters shown, held and removed included. If a number here ever disagrees with the letters under it, the letters are right and the number is a bug.</p>
+  </div>
+</section>
+<script>
+(function () {
+  var letters = [
+    {
+      id: "l1", author: "Priya Nair", place: "Austin, TX", date: "29 Dec 2026", helpful: 14,
+      body: "The point about naming the cause is the whole piece. Our dashboard said \"nothing here\" for three different problems and support got a ticket for each one. We split the states last week and the tickets stopped.",
+      replies: [{
+        id: "l1-r1", author: "Sai Teja Battula", date: "29 Dec 2026", helpful: 6, isAuthor: true,
+        body: "That is exactly the failure this was built against. One vague line, three different fixes, and the reader pays for all of them."
+      }]
+    },
+    {
+      id: "l2", author: "Marcus Webb", place: "Chicago, IL", date: "29 Dec 2026", helpful: 9,
+      editedNote: "Edited 29 Dec — softened the first line.",
+      body: "Disagree on one thing: a cleared inbox is not always a result. Sometimes it means the filters ate the mail. The copy should let you check, not just congratulate you."
+    },
+    {
+      id: "l3", author: "A reader", date: "30 Dec 2026", status: "removed",
+      removedReason: "Removed by the editor: it named a private phone number. The replies below stay, because they answer the argument, not the number.",
+      replies: [{
+        id: "l3-r1", author: "Elena Ruiz", place: "Denver, CO", date: "30 Dec 2026", helpful: 4,
+        body: "For anyone arriving late: the claim was that empty states are decoration. They are not — they are where a product explains itself when it has nothing else to show."
+      }]
+    }
+  ];
+  var helpfulPressed = {};
+  var reported = {};
+  var replyTo = null;
+
+  var list = document.getElementById("letters-list");
+  var count = document.getElementById("letters-count");
+  var form = document.getElementById("letters-form");
+  var formTitle = document.getElementById("letters-form-title");
+  var nameInput = document.getElementById("letters-name");
+  var placeInput = document.getElementById("letters-place");
+  var bodyInput = document.getElementById("letters-body");
+  var chars = document.getElementById("letters-chars");
+  var notice = document.getElementById("letters-notice");
+  var cancelReply = document.getElementById("letters-cancel-reply");
+
+  function esc(text) {
+    return String(text).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function counts() {
+    var c = { published: 0, held: 0, removed: 0 };
+    function walk(items) {
+      items.forEach(function (letter) {
+        c[letter.status || "published"] += 1;
+        if (letter.replies) walk(letter.replies);
+      });
+    }
+    walk(letters);
+    return c;
+  }
+
+  function letterHtml(letter, number, depth) {
+    var status = letter.status || "published";
+    var html = '<article class="letter' + (depth ? " letter--reply" : "") + '" id="letter-' + esc(letter.id) + '">';
+    html += '<p class="letter__meta"><span class="letter__num">No. ' + number + "</span>" +
+      "<strong>" + esc(letter.author) + "</strong>" +
+      (letter.place ? "<span>" + esc(letter.place) + "</span>" : "") +
+      "<span>" + esc(letter.date) + "</span>" +
+      (letter.isAuthor ? '<span class="letter__badge">The author replies</span>' : "") +
+      (status === "held" ? '<span class="letter__badge letter__badge--held">Held for review</span>' : "") +
+      "</p>";
+    if (status === "removed") {
+      html += '<p class="letter__removed">' + esc(letter.removedReason || "Removed by the editor. The replies below stay, so the thread still reads.") + "</p>";
+    } else {
+      html += '<p class="letter__body">' + esc(letter.body) + "</p>";
+      if (letter.editedNote) html += '<p class="letter__edited">' + esc(letter.editedNote) + "</p>";
+      if (status === "held") {
+        html += '<p class="letter__edited">This letter is waiting for an editor. It is shown to you, not yet to other readers — held is a state, not a disappearance.</p>';
+      }
+      var helpful = (letter.helpful || 0) + (helpfulPressed[letter.id] ? 1 : 0);
+      html += '<p class="letter__actions">' +
+        '<button type="button" data-helpful="' + esc(letter.id) + '" aria-pressed="' + !!helpfulPressed[letter.id] + '">Helpful (' + helpful + ")</button>" +
+        (depth === 0 ? '<button type="button" data-reply="' + esc(letter.id) + '">Reply</button>' : "") +
+        '<a href="#letter-' + esc(letter.id) + '">Permalink</a>' +
+        '<button type="button" data-report="' + esc(letter.id) + '"' + (reported[letter.id] ? " disabled" : "") + ">" +
+          (reported[letter.id] ? "Reported — an editor will look" : "Report") + "</button></p>";
+    }
+    html += "</article>";
+    return html;
+  }
+
+  function render() {
+    var c = counts();
+    var total = c.published + c.held + c.removed;
+    count.textContent = total + (total === 1 ? " letter" : " letters") + " on this page · " +
+      c.published + " published · " + c.held + " held · " + c.removed + " removed";
+    list.innerHTML = letters.map(function (letter, i) {
+      var html = letterHtml(letter, String(i + 1), 0);
+      (letter.replies || []).forEach(function (reply, j) {
+        html += letterHtml(reply, (i + 1) + "." + (j + 1), 1);
+      });
+      return '<div class="letters__thread">' + html + "</div>";
+    }).join("");
+  }
+
+  list.addEventListener("click", function (event) {
+    var helpfulId = event.target.getAttribute("data-helpful");
+    var replyId = event.target.getAttribute("data-reply");
+    var reportId = event.target.getAttribute("data-report");
+    if (helpfulId) { helpfulPressed[helpfulId] = !helpfulPressed[helpfulId]; render(); }
+    if (reportId) { reported[reportId] = true; render(); }
+    if (replyId) {
+      replyTo = replyTo === replyId ? null : replyId;
+      formTitle.textContent = replyTo ? "Reply to that letter" : "Write to the editor";
+      cancelReply.hidden = !replyTo;
+      if (replyTo) bodyInput.focus();
+    }
+  });
+
+  cancelReply.addEventListener("click", function () {
+    replyTo = null;
+    formTitle.textContent = "Write to the editor";
+    cancelReply.hidden = true;
+  });
+
+  bodyInput.addEventListener("input", function () {
+    chars.textContent = bodyInput.value.length + " of 1000 characters · an editor reads every letter before it prints";
+  });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var body = bodyInput.value.trim();
+    if (!body) {
+      notice.textContent = "The letter is empty. Write the argument first, then send it.";
+      return;
+    }
+    var letter = {
+      id: "letter-" + (letters.length + 1) + "-" + body.length,
+      author: nameInput.value.trim() || "Unsigned",
+      place: placeInput.value.trim() || undefined,
+      date: "Today",
+      body: body,
+      status: "held",
+      helpful: 0
+    };
+    if (replyTo) {
+      letters.forEach(function (item) {
+        if (item.id === replyTo) { item.replies = item.replies || []; item.replies.push(letter); }
+      });
+    } else {
+      letters.push(letter);
+    }
+    replyTo = null;
+    formTitle.textContent = "Write to the editor";
+    cancelReply.hidden = true;
+    bodyInput.value = "";
+    chars.textContent = "0 of 1000 characters · an editor reads every letter before it prints";
+    notice.textContent = "Received and held for review. It appears above with a HELD stamp so you can see it arrived; other readers see it once an editor passes it.";
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

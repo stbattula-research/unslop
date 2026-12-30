@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-amber.svg)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![Components](https://img.shields.io/badge/components-44%20%C3%97%202-blue.svg)](#component-catalog)
+[![Components](https://img.shields.io/badge/components-45%20%C3%97%202-blue.svg)](#component-catalog)
 
 AI tools build websites fast. They also build websites that all look the same: the purple gradient, the centered pill-badge hero, the glassmorphism cards, the "revolutionize your workflow" copy. You can spot one in two seconds.
 
@@ -52,7 +52,7 @@ Other useful forms:
 
 ```bash
 ./unslop find "hero for my landing page" --top 2   # show only the top 2 matches
-./unslop list                                      # list all 44 components
+./unslop list                                      # list all 45 components
 ./unslop skill "critique my design"                # search the skill index
 ./unslop skill --list                              # list router, design-intel, prompt-shaper
 ```
@@ -93,7 +93,7 @@ Unslop is one kit for AI-built websites that don't look AI-built — components,
 
 | Piece | What it does | Start here |
 |---|---|---|
-| **Components** | 44 human-grade components × 2 stacks (React+Tailwind, HTML/CSS) | [catalog](#component-catalog) |
+| **Components** | 45 human-grade components × 2 stacks (React+Tailwind, HTML/CSS) | [catalog](#component-catalog) |
 | **Router** | `./unslop find "<need>"` scores intent → component, installs it; also routes to skills; suggests prompt-shaper when a query is too vague | [`skills/unslop-router/SKILL.md`](skills/unslop-router/SKILL.md) |
 | **MCP server** | `search_components` / `get_component` / `install_component` / `audit_site` / `shape_prompt` as native tool calls (stdio) — components + pre-launch audit + prompt shaping, same scoring as the router | [`servers/unslop-mcp/`](servers/unslop-mcp/) |
 | **Design Intel** | Senior-designer judgment as rules: type scale, spacing rhythm, ink/paper/accent discipline, genre-picked layouts, copy voice + a 15-question self-critique review | [`skills/design-intel/SKILL.md`](skills/design-intel/SKILL.md) |
@@ -152,6 +152,7 @@ Agent entry point: [`SKILL.md`](SKILL.md) — discovery, install, restyle rules,
 | 42 | The Letter of Introduction | Referral program page as a letter of introduction: what the friend gets and what you get printed side by side at the same weight, the qualifying step named in plain words, an editable note in the sender's own voice with a copyable link and code, an introductions ledger with per-friend status, and the limits — cap, expiry, self-referrals excluded — in the same size type as the promise. | [`r/referral.json`](r/referral.json) | [`components/html/referral/`](components/html/referral/) |
 | 43 | The Manifest | Data table as a shipping manifest: every row carries a reference number, the count at the top is the real number of rows shown and names the filter hiding the rest, column heads sort on click, ticking rows shows what they add up to, footer totals are computed from the visible rows only, and the CSV export exports exactly those visible rows — never a larger hidden set. | [`r/data-table.json`](r/data-table.json) | [`components/html/data-table/`](components/html/data-table/) |
 | 44 | The Empty Shelf | Empty state as a library shelf: it names which kind of empty it is — first use, no results, all cleared, or blocked — because each needs different words, shows dashed ghost spines labeled as a sample of what belongs there (never passed off as your data), and offers one primary action plus one quiet way out. | [`r/empty-state.json`](r/empty-state.json) | [`components/html/empty-state/`](components/html/empty-state/) |
+| 45 | Letters to the Editor | Comment section as a newspaper letters page: the count at the top is computed from the letters shown and names how many are held or removed, a removed letter stays as a placeholder with its reason so replies still read, the author's own replies are marked, and a new letter is stamped held for review instead of vanishing. | [`r/comments.json`](r/comments.json) | [`components/html/comments/`](components/html/comments/) |
 
 Preview every HTML component with no build step: open [`components/html/index.html`](components/html/index.html) in a browser.
 

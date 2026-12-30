@@ -1,0 +1,133 @@
+/* Letters to the Editor — comments as a newspaper letters page. Flat newsprint, ink, editor's red. */
+:root {
+  --paper: #f7f1e1;
+  --ink: #1c1a16;
+  --accent: #9c2b1b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #171410;
+    --ink: #f2ecdd;
+    --accent: #e07a63;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.demo-note { margin: 0; padding: 1rem 1.5rem 0; font-size: 0.85rem; }
+.demo-note a { color: inherit; }
+.letters { padding: 2.5rem 1.5rem 3.5rem; }
+.letters__inner { max-width: 48rem; margin: 0 auto; }
+.letters__kicker {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 0.75rem; margin: 0; padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em;
+}
+.letters__stamp {
+  border: 2px solid var(--accent); color: var(--accent);
+  padding: 0.15rem 0.5rem; font-weight: 700; transform: rotate(-2deg);
+}
+.letters__heading {
+  margin: 2rem 0 0;
+  font-family: "Fraunces", Georgia, serif; font-weight: 600;
+  font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.1;
+}
+.letters__standfirst { margin: 1rem 0 0; max-width: 42rem; line-height: 1.6; }
+.letters__count {
+  margin: 1rem 0 0; opacity: 0.85;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.18em;
+}
+.letters__rules {
+  margin-top: 2rem; padding: 1rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 40%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 40%, transparent);
+}
+.letters__rules p {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em;
+}
+.letters__rules ol { margin: 0.5rem 0 0; padding-left: 1.25rem; font-size: 0.9rem; line-height: 1.6; }
+.letters__list { margin-top: 2.5rem; display: grid; gap: 2.5rem; }
+.letters__thread { display: grid; gap: 1.5rem; min-width: 0; }
+.letter { min-width: 0; }
+.letter--reply {
+  margin-left: 1.5rem; padding-left: 1.25rem;
+  border-left: 2px solid color-mix(in srgb, var(--ink) 25%, transparent);
+}
+.letter__meta {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.18em;
+}
+.letter__num { opacity: 0.6; }
+.letter__meta span { opacity: 0.85; }
+.letter__badge {
+  border: 1px solid var(--accent); color: var(--accent);
+  padding: 0.1rem 0.4rem; font-weight: 700; opacity: 1;
+}
+.letter__badge--held { border-width: 2px; transform: rotate(-1deg); }
+.letter__body { margin: 0.75rem 0 0; max-width: 42rem; line-height: 1.65; overflow-wrap: break-word; }
+.letter__edited { margin: 0.5rem 0 0; font-size: 0.9rem; font-style: italic; opacity: 0.75; }
+.letter__removed {
+  margin: 0.75rem 0 0; max-width: 42rem; padding: 1rem;
+  border: 1px dashed color-mix(in srgb, var(--ink) 40%, transparent);
+  font-size: 0.9rem; font-style: italic; line-height: 1.6; opacity: 0.85;
+}
+.letter__actions {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0.75rem 0 0; font-size: 0.9rem;
+}
+.letter__actions button, .letter__actions a, .letters__quiet {
+  border: 0; background: none; padding: 0; cursor: pointer; color: inherit;
+  font: inherit; text-decoration: underline dotted; text-underline-offset: 4px;
+}
+.letter__actions button:hover, .letter__actions a:hover { text-decoration-style: solid; }
+.letter__actions button:disabled { cursor: default; text-decoration: none; opacity: 0.75; }
+.letters__form { margin-top: 3rem; border: 2px solid var(--ink); padding: 1.25rem; }
+.letters__form-title {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em;
+}
+.letters__fields { display: grid; gap: 1rem; margin-top: 1rem; }
+@media (min-width: 640px) { .letters__fields { grid-template-columns: 1fr 1fr; } }
+.letters__form label { display: block; font-size: 0.9rem; min-width: 0; }
+.letters__form label span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em;
+}
+.letters__form input, .letters__form textarea {
+  display: block; width: 100%; margin-top: 0.25rem;
+  border: 1px solid var(--ink); background: transparent; color: inherit;
+  padding: 0.5rem 0.75rem; font: inherit; font-size: 1rem;
+}
+.letters__body { margin-top: 1rem; }
+.letters__body textarea { line-height: 1.6; resize: vertical; }
+.letters__form-foot {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 0.75rem; margin: 0.75rem 0 0; font-size: 0.9rem;
+}
+.letters__form-foot > span:first-child { opacity: 0.75; }
+.letters__form-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1rem; }
+.letters__button {
+  border: 0; cursor: pointer; background: var(--accent); color: #fdf6e9;
+  padding: 0.65rem 1.25rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em;
+  box-shadow: 4px 4px 0 0 var(--ink);
+}
+.letters__button:hover { transform: translateY(-2px); }
+.letters__notice { margin: 0.75rem 0 0; font-size: 0.9rem; font-style: italic; min-height: 1.2em; }
+.letters__footnote {
+  margin: 2.5rem 0 0; padding-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  font-size: 0.9rem; font-style: italic; opacity: 0.85;
+}
+@media (min-width: 640px) { .letter--reply { margin-left: 2.5rem; } }

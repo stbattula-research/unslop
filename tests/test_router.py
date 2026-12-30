@@ -403,3 +403,8 @@ def test_data_table_query_ranks_manifest_first():
 def test_empty_state_query_ranks_empty_shelf_first():
     matches = unslop.find_matches("empty state for a new workspace with nothing here yet and one action to create the first item", top=3)
     assert matches[0][0]["name"] == "empty-state"
+
+
+def test_comments_query_ranks_letters_to_editor_first():
+    matches = unslop.find_matches("comment section with threaded replies and moderation for blog readers", top=3)
+    assert matches[0][0]["name"] == "comments"
